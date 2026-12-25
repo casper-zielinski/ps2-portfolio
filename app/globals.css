@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource-variable/arimo";
+
+@theme {
+  --color-space: #000;
+  --color-ink: #e6eaf2;
+  --color-dim: #8f97a6;
+  --color-select: #41c4f5;
+  --color-title: #e2d64f;
+  --font-sans: "Arimo Variable", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-space text-ink font-sans antialiased;
+  }
+  h1 {
+    @apply text-title text-3xl font-semibold;
+  }
+  a,
+  button {
+    @apply hover:text-select focus-visible:text-select outline-none focus-visible:underline;
+  }
+}

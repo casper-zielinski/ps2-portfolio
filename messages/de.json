@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "title": "Casper Zielinski, Software Developer",
+    "description": "Portfolio als Konsolen-Menü im Stil der 2000er."
+  },
+  "menu": {
+    "about": "Über mich",
+    "projects": "Projekte",
+    "certificates": "Zertifikate",
+    "contact": "Kontakt",
+    "settings": "Systemkonfiguration"
+  },
+  "controls": {
+    "start": "Start drücken",
+    "select": "Auswählen",
+    "back": "Zurück",
+    "navigate": "Navigieren"
+  },
+  "memoryCard": {
+    "title": "Memory Card",
+    "saves": "Spielstände"
+  },
+  "about": {
+    "intro": "Ich bin ein leidenschaftlicher Entwickler, der derzeit Mobile Software Development an der FH Joanneum studiert. Meine Reise in der Webentwicklung begann mit einem tiefen Interesse an der Erstellung benutzerfreundlicher und optisch ansprechender Anwendungen.",
+    "tabs": {
+      "profile": "Profil",
+      "skills": "Skills",
+      "path": "Werdegang"
+    },
+    "skills": {
+      "languages": "Sprachen",
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend",
+      "data": "Daten & Cloud",
+      "tools": "Tools"
+    },
+    "path": {
+      "today": "heute",
+      "study": "B.Sc. Mobile Software Development, FH JOANNEUM Graz",
+      "internship": "Fullstack Developer (Praktikum), FH JOANNEUM Graz",
+      "school": "Matura mit Schwerpunkt Informatik, BORG Dreierschützengasse Graz"
+    }
+  },
+  "projects": {
+    "live": "Starten",
+    "code": "Quellcode",
+    "backend": "Backend-Code",
+    "items": {
+      "smartKasse": {
+        "title": "SmartKassa",
+        "description": "RKSV-konforme Registrierkasse und Fahrtverwaltungssystem für österreichische Taxiunternehmen. Mit JWT-Authentifizierung, Belegausstellung und nativer Mobile App via Capacitor.",
+        "details": "Dieses Projekt wurde während eines Praktikums an der FH JOANNEUM entwickelt und ist der Prototyp von „SmartKassa“, dem Produkt unseres Startups Zynqly: ein modernes Kassensystem für Taxis. Es hilft österreichischen Taxiunternehmen, rechtskonform zu bleiben und den Arbeitsalltag zu vereinfachen. Fahrer verwalten ihre Fahrten und stellen Belege über eine native Mobile App aus, während das Backend Authentifizierung und Datenspeicherung übernimmt.",
+        "features": [
+          "RKSV-konforme Registrierkasse",
+          "Fahrtverwaltung für Taxiunternehmen",
+          "JWT-Authentifizierung",
+          "Belegausstellung",
+          "Native Mobile App via Capacitor"
+        ]
+      },
+      "socialMediaApp": {
+        "title": "Social Media App mit KI",
+        "description": "Interaktive Social-Plattform mit Echtzeit-Posts, Kommentaren, verschachtelten Antworten und Live-Like-Updates. Mit Authentifizierung und Gast-Login",
+        "details": "Eine Social-Plattform rund um Echtzeit-Interaktion. Nutzer können posten, kommentieren, in verschachtelten Threads antworten und Likes live aktualisiert sehen – mit Gast-Login zum schnellen Ausprobieren.",
+        "features": [
+          "Echtzeit-Posts und -Kommentare",
+          "Verschachtelte Antworten",
+          "Live-Like-Updates",
+          "Authentifizierung und Gast-Login"
+        ]
+      },
+      "issueTracker": {
+        "title": "Issue Tracker",
+        "description": "Projektmanagement-Tool zum Verfolgen von Issues, Bugs und Aufgaben mit Statusverwaltung, Prioritätsstufen und Benutzerzuweisungen",
+        "details": "Ein Projektmanagement-Tool zum Nachverfolgen von Arbeit. Issues durchlaufen Status, haben Prioritäten und können Benutzern zugewiesen werden, sodass das Team immer weiß, was offen ist und wer zuständig ist.",
+        "features": [
+          "Verfolgung von Issues, Bugs und Aufgaben",
+          "Statusverwaltung",
+          "Prioritätsstufen",
+          "Benutzerzuweisungen"
+        ]
+      },
+      "blink": {
+        "title": "Blink",
+        "description": "Blink ist eine native Android-App, die im Rahmen der Lehrveranstaltung „Mobile Platforms“ (Übung 4) an der FH JOANNEUM entwickelt wurde. Sie zeigt eine moderne Benutzeroberfläche mit Jetpack Compose nach den Prinzipien von Material Design 3.",
+        "details": "Blink entstand gemeinsam mit einem Teamkollegen als Projekt für die FH JOANNEUM und ist ein minimalistischer Social-Media-Client, mit dem Nutzer Status-Updates verfassen und zwischen Home, Suche und Account navigieren können. Er nutzt Firebase als Backend und Cloudinary zum Hochladen und Speichern von Bildern – mit Fokus auf eine saubere Compose-Implementierung und UI-Logik.",
+        "features": [
+          "Vollständig in Jetpack Compose geschrieben (kein XML)",
+          "Firebase als Backend",
+          "Bild-Upload und -Speicherung mit Cloudinary",
+          "Material-3-Komponenten und dynamisches Theming",
+          "MVVM-artige Trennung von View und Model"
+        ]
+      },
+      "restaurant": {
+        "title": "Taverna Luna",
+        "description": "Restaurant-Website mit Online-Speisekarte und Tischreservierung, unterstützt von einer RESTful API, die Reservierungen, Tische und Kunden verwaltet.",
+        "details": "Ein Full-Stack-Restaurantverwaltungssystem, aufgeteilt in ein React-Frontend und ein Spring-Boot-Backend. Gäste können die Speisekarte ansehen und einen Tisch reservieren, während die REST-API Reservierungen, Tische und Kunden in einer PostgreSQL-Datenbank speichert.",
+        "features": [
+          "Online-Speisekarte",
+          "Tischreservierung mit Formular und Bestätigungsseite",
+          "RESTful API für Reservierungen, Tische und Kunden",
+          "Spring Data JPA mit PostgreSQL-Datenbank",
+          "Geschichtetes Backend mit Controllern, Services, Repositories und DTOs",
+          "Getrennte Repositories für Frontend und Backend"
+        ]
+      }
+    }
+  },
+  "certificates": {
+    "badge": "Nachweis ansehen",
+    "items": {
+      "aiFluencyForBuilders": {
+        "title": "AI Fluency for Builders",
+        "issuer": "Claude Academy",
+        "description": "Dieser Kurs befähigt Builder, KI-Kompetenz zu entwickeln und so Wirkung und Effizienz zu steigern, während sie die Verantwortung für den gesamten Bogen vom Problem bis zur ausgelieferten Lösung behalten. Er behandelt das 4D-Modell (Delegation, Description, Discernment, Diligence), die Stärken und Grenzen aktueller KI, das Schreiben von Abnahmetests vor der ersten Zeile Code, die Übersetzung eines Nutzerbedürfnisses in eine präzise KI-Anweisung, die Bewertung KI-generierter Arbeit anhand von fünf Linsen (Korrektheit, Qualität, Passung, Erfahrung und Verantwortung) sowie die Entscheidung, auszuliefern, zu beheben oder zu stoppen."
+      },
+      "claudeCode101": {
+        "title": "Claude Code 101",
+        "issuer": "Claude Academy",
+        "description": "Ein agentisches Coding-Tool, das in deinem Terminal läuft. Dieser Kurs behandelt die Grundlagen von Claude Code: die agentische Schleife (Agentic Loop), das Management des Kontextfensters, Tools und Berechtigungen, effektives Prompting mit dem Plan Mode sowie den Workflow Explore → Plan → Code → Commit. Außerdem geht es um CLAUDE.md als dauerhaftes Projektgedächtnis, eigene Subagents, die Integration von MCP-Servern und Hooks für deterministische Kontrolle über Formatierung und Benachrichtigungen."
+      },
+      "claudeCodeInAction": {
+        "title": "Claude Code in Action",
+        "issuer": "Claude Academy",
+        "description": "Lange, weitgehend selbstständige Claude-Code-Sessions, denen du vertrauen kannst: steuern, konfigurieren, automatisieren und überprüfen. Der Kurs behandelt das Eingrenzen von Aufgaben mit dem Plan Mode, die gezielte Steuerung der Kompaktierung und das Rewind-Menü; das Schreiben einer schlanken CLAUDE.md, das Bündeln wiederkehrender Abläufe als Skills, die Wahl des passenden Permission Mode und das Durchsetzen von Regeln mit Hooks; das Automatisieren wiederkehrender Arbeit mit Cloud-Scheduled-Tasks, dem Headless-Modus, Managed Code Review und der GitHub Action; sowie das Überprüfen unbeaufsichtigter Läufe, das Absichern von Turns über echte Testergebnisse und das Paketieren eines bewährten Setups als Plugin für das ganze Team."
+      },
+      "ecdlStandard": {
+        "title": "ECDL Standard Zertifikat",
+        "issuer": "Österreichische Computer Gesellschaft (OCG)",
+        "description": "Der ECDL, heute ICDL (International Certification of Digital Literacy), ist ein international anerkanntes Standardzertifikat zum Nachweis grundlegender und praktischer digitaler Kompetenzen. Die Stufe Standard umfasst sieben Module: Computer-Grundlagen, Online-Grundlagen, Textverarbeitung, Tabellenkalkulation, Präsentation, Online Zusammenarbeit und IT Security. Ich habe es am BORG Dreierschützengasse erworben."
+      },
+      "googleDeveloperProgram": {
+        "title": "Google Developer Program: Jetpack Compose Essentials",
+        "issuer": "Google Developer Program",
+        "description": "Mein Profil im Google Developer Program mit dem Jetpack-Compose-Essentials-Badge. Es wird mit dem Abschluss des Google-Lernpfads zum Erstellen von Android-Benutzeroberflächen mit Jetpack Compose erworben. Neben diesem habe ich auch weitere Badges erhalten, die du auf meinem Profil findest."
+      }
+    }
+  },
+  "settings": {
+    "language": "Sprache",
+    "sound": "Sound",
+    "scanlines": "Scanlines",
+    "on": "An",
+    "off": "Aus",
+    "inspiredBy": "Inspiriert von"
+  },
+  "cv": {
+    "save": "Lebenslauf speichern",
+    "saving": "Speichern …",
+    "savingHint": "Memory Card nicht entfernen.",
+    "saved": "Gespeichert",
+    "savedHint": "Der Lebenslauf liegt in deinen Downloads.",
+    "failed": "Nicht gespeichert",
+    "failedHint": "Der Download wurde abgebrochen oder ist in dieser Ansicht nicht möglich."
+  }
+}

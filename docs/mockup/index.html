@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Casper Zielinski Portfolio</title>
+<meta name="claude:search" content="A playful software developer portfolio that looks and works like a sixth-generation game console menu. Visitors start the console, steer a menu with arrow keys, touch or a gamepad, open projects as 3D save icons on a memory card, and save the CV. Black space scene with blue lights, glass cubes and scanlines. Also called PS2 style portfolio or retro console website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#e6eaf2;--dim:#8f97a6;--sel:#41c4f5;--head:#e2d64f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--ink);font:500 17px/1.5 Arimo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;text-shadow:0 1px 2px #000c}
+a{color:inherit}h1,h2,p,ul,dl,dd{margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-shadow:inherit;cursor:pointer}
+canvas,#grey,#lines,#flash{position:fixed;inset:0;width:100%;height:100%}
+#lines,#flash,canvas{pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Memory-Card-Hintergrund */
+#grey{background:radial-gradient(90% 120% at 22% 8%,#8b8c90 0,#5b5c61 38%,#26272b 75%,#101114 100%);opacity:0;transition:opacity .7s}
+.card #grey{opacity:1}
+#lines{z-index:5;background:repeating-linear-gradient(0deg,#0004 0 1px,#0000 1px 3px);box-shadow:inset 0 0 18vmin #000a}
+.nolines #lines{background:none}
+#flash{z-index:6;background:#bfe4ff;opacity:0}
+#flash.go{animation:fl 1.1s ease-out}@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#screen{position:fixed;inset:0 0 64px;z-index:2}
+.view{position:absolute;inset:0;animation:in .55s ease-out}@keyframes in{0%{opacity:0;filter:blur(6px)}100%{opacity:1}}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:600;color:var(--head)}
+[data-nav]{outline:0;color:var(--dim);transition:color .12s}
+[data-nav]:focus{color:var(--sel);text-shadow:0 0 14px #1a8fe0,0 1px 2px #000}
+</style></head><body>
+<div id="grey"></div><canvas id="gl"></canvas>
+
+<style>
+.start{bottom:-64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 5vh;text-align:center;background:linear-gradient(#0000 45%,#000c 88%)}
+.start h1{font-size:clamp(34px,7vw,68px);line-height:1.05;font-weight:500;letter-spacing:.01em;text-shadow:0 0 34px #4aa8ff,0 2px 6px #000}
+.start p{font-size:clamp(16px,2.2vw,20px);color:#b9cbe6;margin:10px 0 36px}
+.start [data-nav]{color:#fff;font-size:20px;min-height:48px;padding:8px 24px;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
+</style>
+<main id="screen"><section class="view start">
+<h1>Casper Zielinski</h1><p>Software Developer, Graz</p>
+<button data-nav data-go="boot" id="press">Start drücken</button>
+</section></main>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;padding:24px 5vw}
+.stage{align-self:stretch}
+.menu ul{list-style:none;text-align:center;justify-self:center}
+.menu [data-nav]{font-size:clamp(25px,3.6vw,34px);min-height:46px;padding:2px 18px}
+.mem header{display:flex;justify-content:space-between;gap:20px;padding:22px 5vw 0}
+.mem header p{font-size:clamp(18px,2.6vw,26px);line-height:1.2}.mem header small{display:block;font-size:15px;color:#d5d7dc}
+.mem #now{color:var(--head);text-align:end;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4vh 8px;padding:17vh 5vw 0;max-width:1240px;margin:auto}
+.grid button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:clamp(170px,38vh,300px);font-size:15px;line-height:1.25;color:#e0e2e6}
+.grid button:focus{color:#fff;font-weight:700;text-shadow:0 0 6px #000,0 0 3px #000,0 1px 2px #000}
+.grid i{flex:1;width:100%}.grid span{height:40px}
+.scrolls{max-height:100%;overflow-y:auto;padding:18px 8px 18px 0;scrollbar-width:thin;scrollbar-color:#fff4 #0000;max-width:660px}
+.scrolls>*+*{margin-top:16px}
+.lead{color:#f4f6fa}.muted{color:#c9ced8;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;color:#9fdcf7;font-size:16px}
+.feat{padding-inline-start:18px;font-size:16px}
+.shot{display:block;width:100%;max-height:270px;object-fit:cover;object-position:top;border:1px solid #fff5;box-shadow:0 12px 34px #000a}
+.acts{display:flex;flex-wrap:wrap;gap:2px 28px}
+.acts [data-nav]{font-size:20px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:#d6dae2}
+.acts [data-nav]:focus{color:var(--sel)}.acts .on{color:#fff;box-shadow:inset 0 -2px var(--head)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:9px 18px;font-size:16px}dt{color:#a9b2c2}
+.rows{list-style:none}.rows>li>*{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;flex-wrap:wrap;width:100%;min-height:52px;font-size:clamp(18px,2.4vw,22px);text-align:start;text-decoration:none}
+.rows b{font-weight:500;color:var(--ink)}.rows :focus b{color:var(--sel)}
+.rows .mail{overflow-wrap:anywhere;font-size:17px}
+#clock{font-size:clamp(30px,5vw,46px);line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+.two{grid-template-columns:minmax(0,1fr);grid-template-rows:33% minmax(0,1fr);gap:0;padding:0 20px}
+.menu.two{grid-template-rows:46% auto;align-content:start}.scrolls{align-self:start;max-width:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:3vh;gap:0 8px}.grid button{height:min(24vh,190px)}
+dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
+</style>
+
+<style>
+footer{position:fixed;inset:auto 0 0;height:64px;z-index:7;display:flex;align-items:center;gap:22px;padding:0 5vw;font-size:17px;color:#aeb5c2;visibility:hidden}
+.on footer{visibility:visible}
+footer button,footer span{display:flex;align-items:center;gap:8px;min-height:44px}
+footer span:last-child{margin-inline-start:auto}
+kbd{font:700 13px/1 Arimo,Arial,sans-serif;color:#e9e2a0;background:linear-gradient(#4b4c50,#202124);border:1px solid #000;border-radius:3px;padding:6px 8px;box-shadow:inset 0 1px #fff4}
+footer button:focus-visible{outline:2px solid var(--sel);outline-offset:4px}
+@media(pointer:coarse),(max-width:560px){footer span,#ok{display:none}}
+dialog{z-index:9;border:1px solid #7fc4ee;background:#07142ef2;color:var(--ink);padding:26px;width:min(440px,calc(100vw - 32px));box-shadow:0 0 60px #1a6fd088}
+dialog::backdrop{background:#000a}dialog>*+*{margin-top:14px}
+.bar{height:14px;border:1px solid #9cc;padding:2px}.bar i{display:block;height:100%;width:0;background:linear-gradient(#aeeaff,#2292dc)}
+dialog [data-nav]{font-size:20px;min-height:44px}
+</style>
+<footer><button id="ok"><kbd>Enter</kbd><b data-t="ok"></b></button><button id="back"><kbd>Esc</kbd><b data-t="back"></b></button><span><kbd>▲ ▼ ◀ ▶</kbd><b data-t="nav"></b></span></footer>
+<dialog id="dlg" aria-live="polite"><h2 id="dh"></h2><p id="dp"></p><div class="bar"><i id="db"></i></div><button data-nav id="dc">OK</button></dialog>
+<div id="lines"></div><div id="flash"></div>
+
+<script src="texts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Daten ---------- */
+const GH='https://github.com/casper-zielinski/';
+const projects=[
+ {k:'smartKasse',icon:'kassa',shot:'kassa',live:'https://smart-kassa.vercel.app/',code:'https://github.com/zynqly-smartkassa/Smart-Kassa-Prototype',tech:['React','TypeScript','Tailwind CSS','Node.js','Express.js','PostgreSQL','Capacitor']},
+ {k:'socialMediaApp',icon:'social',shot:'social',live:'https://social-media-web-app-weld.vercel.app/',code:GH+'Social-Media-Web-App',tech:['Next.js','React','TypeScript','DaisyUI','Tailwind','Firebase','Redux']},
+ {k:'issueTracker',icon:'issue',shot:'issue',live:'https://issue-tracker-pearl-alpha.vercel.app/',code:GH+'Issue-Tracker',tech:['Next.js','React','TypeScript','Supabase','DaisyUI','Tailwind CSS']},
+ {k:'blink',icon:'blink',shot:'',code:GH+'Blink-Social-Media-App',tech:['Kotlin','Jetpack Compose','Material Design 3','Android','Firebase','Cloudinary']},
+ {k:'restaurant',icon:'luna',shot:'luna',live:'https://restaurant-bootstrap-gamma.vercel.app/',code:GH+'Restaurant-Bootstrap',back:GH+'Restaurant-Bootstrap-Backend',tech:['React','TypeScript','Vite','Bootstrap','Java','Spring Boot','Spring Data JPA','PostgreSQL']}];
+const AC='https://academy.claude.com/badges/';
+const certs=[
+ {k:'aiFluencyForBuilders',icon:'fluency',date:'2026-10-01',link:AC+'20c1c73c-9e8c-43d5-910e-37980ffdfd0c'},
+ {k:'claudeCode101',icon:'cc101',date:'2026-10-16',link:AC+'b3988b5f-1189-4b5e-9aca-72908f8e6f76'},
+ {k:'claudeCodeInAction',icon:'ccaction',date:'2026-11-12',link:AC+'e6f37538-0f29-4437-9c31-5bc213234ca8'},
+ {k:'ecdlStandard',icon:'ecdl',date:'2021-12-26'},
+ {k:'googleDeveloperProgram',icon:'compose',link:'https://g.dev/casper-zielinski'}];
+const skills={de:['Sprachen','Frontend','Mobile','Backend','Daten & Cloud','Tools'],en:['Languages','Frontend','Mobile','Backend','Data & cloud','Tools'],pl:['Języki','Frontend','Mobile','Backend','Dane i chmura','Narzędzia'],
+ v:['TypeScript, JavaScript, Java, Dart, Kotlin, Python, SQL','React, Next.js, Redux, Tailwind CSS, Bootstrap, Framer Motion','Flutter, Jetpack Compose, Capacitor','Node.js, Express.js, Spring Boot, REST, JWT','PostgreSQL, Firebase, Supabase, Railway, Vercel','Git, GitHub, GitHub Actions']};
+const UI={
+de:{press:'Start drücken',ok:'Auswählen',back:'Zurück',nav:'Navigieren',about:'Über mich',projects:'Projekte',certs:'Zertifikate',contact:'Kontakt',config:'Systemkonfiguration',card:'Memory Card',saves:'Spielstände',live:'Starten',code:'Quellcode',beCode:'Backend-Code',badge:'Nachweis ansehen',profile:'Profil',skills:'Skills',path:'Werdegang',cv:'Lebenslauf speichern',lang:'Sprache',sound:'Sound',lines:'Scanlines',on:'An',off:'Aus',inspired:'Inspiriert von',today:'heute',study:'B.Sc. Mobile Software Development, FH JOANNEUM Graz',job:'Fullstack Developer (Praktikum), FH JOANNEUM Graz',school:'Matura mit Schwerpunkt Informatik, BORG Dreierschützengasse Graz',saving:'Speichern …',savingP:'Memory Card nicht entfernen.',done:'Gespeichert',doneP:'Der Lebenslauf liegt in deinen Downloads.',fail:'Nicht gespeichert',failP:'Der Download wurde abgebrochen oder ist in dieser Ansicht nicht möglich.'},
+en:{press:'Press start',ok:'Select',back:'Back',nav:'Navigate',about:'About me',projects:'Projects',certs:'Certificates',contact:'Contact',config:'System configuration',card:'Memory card',saves:'save files',live:'Launch',code:'Source code',beCode:'Backend code',badge:'View credential',profile:'Profile',skills:'Skills',path:'Path',cv:'Save CV (German)',lang:'Language',sound:'Sound',lines:'Scanlines',on:'On',off:'Off',inspired:'Inspired by',today:'today',study:'B.Sc. Mobile Software Development, FH JOANNEUM Graz',job:'Full-stack developer (internship), FH JOANNEUM Graz',school:'Matura with a focus on computer science, BORG Dreierschützengasse Graz',saving:'Saving …',savingP:'Do not remove the memory card.',done:'Saved',doneP:'The CV is in your downloads.',fail:'Not saved',failP:'The download was cancelled or is not possible in this view.'},
+pl:{press:'Naciśnij start',ok:'Wybierz',back:'Wstecz',nav:'Nawigacja',about:'O mnie',projects:'Projekty',certs:'Certyfikaty',contact:'Kontakt',config:'Konfiguracja systemu',card:'Karta pamięci',saves:'zapisów gry',live:'Uruchom',code:'Kod źródłowy',beCode:'Kod backendu',badge:'Zobacz certyfikat',profile:'Profil',skills:'Umiejętności',path:'Ścieżka',cv:'Zapisz CV (po niemiecku)',lang:'Język',sound:'Dźwięk',lines:'Scanlines',on:'Wł.',off:'Wył.',inspired:'Inspiracja:',today:'dziś',study:'B.Sc. Mobile Software Development, FH JOANNEUM Graz',job:'Fullstack Developer (praktyki), FH JOANNEUM Graz',school:'Matura z rozszerzoną informatyką, BORG Dreierschützengasse Graz',saving:'Zapisywanie …',savingP:'Nie wyjmuj karty pamięci.',done:'Zapisano',doneP:'CV znajduje się w pobranych plikach.',fail:'Nie zapisano',failP:'Pobieranie przerwano lub nie jest możliwe w tym widoku.'}};
+const LANGS={de:'Deutsch',en:'English',pl:'Polski'};
+
+/* ---------- Zustand ---------- */
+let set={lang:'de',sound:true,lines:true};
+try{Object.assign(set,JSON.parse(localStorage.getItem('cz-os')||'{}'))}catch{}
+if(!UI[set.lang])set.lang='de';
+const keep=()=>{try{localStorage.setItem('cz-os',JSON.stringify(set))}catch{}};
+let state='start',item=null,tab='profile',mem={},t=UI[set.lang];
+const parent={projects:'menu',certs:'menu',about:'menu',contact:'menu',config:'menu',project:'projects',cert:'certs'};
+const T=()=>TEXTS[set.lang];
+
+/* ---------- Sound: komplett synthetisch ---------- */
+let ac,pad;
+const tone=(f,d,type='sine',v=.06,to)=>{if(!ac||!set.sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start();o.stop(n+d)};
+const sfx={move:()=>tone(620,.09,'triangle',.05),pick:()=>{tone(520,.35);tone(1040,.5,'sine',.035)},back:()=>tone(420,.25,'sine',.06,210),
+ boot:()=>{tone(48,3.4,'sawtooth',.05,96);[196,294,440,587].forEach((f,i)=>setTimeout(()=>tone(f,2.6,'sine',.035),1300+i*140))}};
+function audio(){try{if(!ac){ac=new AudioContext();pad=ac.createGain();pad.gain.value=0;const lp=ac.createBiquadFilter();lp.frequency.value=320;[55,82.6,110.4,164.5].forEach(f=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()});lp.connect(pad).connect(ac.destination)}ac.resume();pad.gain.linearRampToValueAtTime(set.sound?.014:0,ac.currentTime+2)}catch{}}
+
+/* ---------- Ansichten ---------- */
+const nav=(go,txt,x='')=>`<button data-nav data-go="${go}" ${x}>${txt}</button>`;
+const link=(u,txt)=>u?`<a data-nav href="${u}" target="_blank" rel="noopener noreferrer">${txt}</a>`:'';
+const grid=(list,tx,go)=>`<div class="grid">${list.map((p,i)=>`<button data-nav data-go="${go}:${i}" data-icon="${p.icon}" data-name="${esc(tx[p.k].title)}"><i></i><span>${esc(tx[p.k].title.replace('Google Developer Program: ',''))}</span></button>`).join('')}</div>`;
+const memView=(n,name,list,tx,go)=>`<section class="view mem"><header><p>${t.card} ${n}, ${name}<small>${list.length} ${t.saves}</small></p><p id="now"></p></header>${grid(list,tx,go)}</section>`;
+const V={
+ menu:()=>`<section class="view two menu"><div class="stage"></div><ul>${['about','projects','certs','contact','config'].map(k=>`<li>${nav(k,t[k])}</li>`).join('')}</ul></section>`,
+ projects:()=>memView(1,t.projects,projects,T().p,'project'),
+ certs:()=>memView(2,t.certs,certs,T().c,'cert'),
+ project:()=>{const p=projects[item],x=T().p[p.k];return `<section class="view two"><div class="stage" data-icon="${p.icon}"></div><div class="scrolls"><h2>${esc(x.title)}</h2><div class="acts">${link(p.live,t.live)}${link(p.code,t.code)}${link(p.back,t.beCode)}</div><p class="lead">${esc(x.description)}</p>${p.shot?`<img class="shot" src="img/${p.shot}.jpg" alt="Screenshot ${esc(x.title)}">`:''}<p class="chips">${p.tech.map(s=>`<span>${s}</span>`).join('')}</p><p class="muted">${esc(x.details)}</p><ul class="feat">${x.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></section>`},
+ cert:()=>{const p=certs[item],x=T().c[p.k];return `<section class="view two"><div class="stage" data-icon="${p.icon}"></div><div class="scrolls"><h2>${esc(x.title)}</h2><p class="lead">${esc(x.issuer)}${p.date?', '+new Date(p.date+'T12:00').toLocaleDateString(set.lang,{day:'numeric',month:'long',year:'numeric'}):''}</p><div class="acts">${link(p.link,t.badge)}</div><p class="muted">${esc(x.description)}</p></div></section>`},
+ about:()=>`<section class="view two"><div class="stage"></div><div class="scrolls"><h2>Casper Zielinski</h2><div class="acts">${['profile','skills','path'].map(k=>nav('tab:'+k,t[k],k===tab?'class="on"':'')).join('')}</div>${
+  tab==='profile'?`<p class="lead">${esc(T().about)}</p>`:tab==='skills'?`<dl>${skills.v.map((v,i)=>`<dt>${skills[set.lang][i]}</dt><dd>${v}</dd>`).join('')}</dl>`:
+  `<dl><dt>2024 – ${t.today}</dt><dd>${t.study}</dd><dt>09/2025 – 10/2026</dt><dd>${t.job}</dd><dt>2020 – 2024</dt><dd>${t.school}</dd></dl>`}<div class="acts">${nav('cv',t.cv)}</div></div></section>`,
+ contact:()=>`<section class="view two"><div class="stage"></div><div class="scrolls"><h2>${t.contact}</h2><ul class="rows"><li><a data-nav href="mailto:casper.zielinski.work@gmail.com">E-Mail <b class="mail">casper.zielinski.work@gmail.com</b></a></li><li>${link('https://github.com/casper-zielinski','GitHub <b>casper-zielinski</b>')}</li><li>${link('https://www.linkedin.com/in/casper-zielinski-ab6650348/','LinkedIn <b>casper-zielinski</b>')}</li></ul></div></section>`,
+ config:()=>`<section class="view two"><div class="stage"></div><div class="scrolls"><h2>${t.config}</h2><p id="clock"></p><ul class="rows"><li>${nav('lang',`${t.lang} <b>${LANGS[set.lang]}</b>`)}</li><li>${nav('sound',`${t.sound} <b>${set.sound?t.on:t.off}</b>`)}</li><li>${nav('lines',`${t.lines} <b>${set.lines?t.on:t.off}</b>`)}</li><li>${link('https://www.imsaud.me/',t.inspired+' <b>imsaud.me</b>')}</li></ul></div></section>`};
+let quiet=false;
+const foc=e=>{if(e){quiet=true;e.focus({preventScroll:true});quiet=false}};
+function draw(sel){
+ t=UI[set.lang];document.documentElement.lang=set.lang;
+ document.body.className=['on',set.lines?'':'nolines',/project|cert/.test(state)?'card':''].join(' ');
+ all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('#back').style.visibility=state==='menu'?'hidden':'';
+ $('#screen').innerHTML=V[state]();
+ foc((sel&&$(`#screen [data-go="${sel}"]`))||$('#screen [data-nav]'));
+ clock();measure();
+}
+function go(to){
+ const [a,b]=to.split(':');audio();
+ if(a==='boot'){sfx.boot();$('#screen').innerHTML='';state='boot';bootAt=now;setTimeout(()=>{if(state!=='boot')return;$('#flash').classList.add('go');state='menu';draw()},calm?200:3300);return}
+ if(a==='cv')return saveCV();
+ sfx.pick();
+ if(a==='tab'){tab=b;return draw(to)}
+ if(a==='lang'){const k=Object.keys(UI);set.lang=k[(k.indexOf(set.lang)+1)%3];keep();return draw('lang')}
+ if(a==='sound'||a==='lines'){set[a]=!set[a];keep();audio();return draw(a)}
+ mem[state]=to;state=a;if(b!==undefined)item=+b;draw();
+}
+function back(){if($('#dlg').open){$('#dlg').close();return}const p=parent[state];if(!p)return;sfx.back();state=p;draw(mem[p])}
+function clock(){const c=$('#clock');if(c)c.textContent=new Date().toLocaleTimeString(set.lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+setInterval(clock,1000);
+
+/* ---------- Lebenslauf ---------- */
+const FILE='Casper_Zielinski_Lebenslauf.pdf';
+const dl=window.claude?.use?claude.use('downloads').catch(()=>null):null;
+const pdf=()=>fetch(FILE).then(r=>{if(!r.ok)throw 0;return r.blob()});
+const say=(k,w)=>{$('#dh').textContent=t[k];$('#dp').textContent=t[k+'P'];$('#db').style.width=w+'%'};
+async function saveCV(){
+ sfx.pick();const d=$('#dlg'),from=document.activeElement;say('saving',0);$('#dc').hidden=true;d.showModal();
+ try{const file=pdf();for(let i=1;i<=20;i++){await new Promise(r=>setTimeout(r,45));$('#db').style.width=i*5+'%'}
+  const b=await file;
+  if(dl){const n=await Promise.race([dl,new Promise(r=>setTimeout(r,4000,null))]);if(!n)throw 0;await n.save({filename:FILE,data:b})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=FILE;a.click()}
+  say('done',100);sfx.pick()}catch{say('fail',0);sfx.back()}
+ $('#dc').hidden=false;foc($('#dc'));d.onclose=()=>foc(from);
+}
+$('#dc').onclick=()=>$('#dlg').close();
+
+/* ---------- Eingabe: Maus, Touch, Tastatur, Gamepad ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('pointerover',e=>{const b=e.target.closest('#screen [data-nav]');if(b&&e.pointerType==='mouse'&&b!==document.activeElement)b.focus({preventScroll:true})});
+document.addEventListener('focusin',e=>{const b=e.target.closest('[data-nav]');if(!b)return;if(!quiet)sfx.move();const n=$('#now');if(n)n.textContent=b.dataset.name||''});
+function move(d,vert){const l=all('#screen [data-nav]');if(!l.length||$('#dlg').open)return;const i=l.indexOf(document.activeElement);
+ const g=$('.grid'),c=g&&vert?getComputedStyle(g).gridTemplateColumns.split(' ').length:1;
+ if(c>=l.length)return;let n=i<0?0:i+d*c;if(c>1&&(n<0||n>=l.length))return;l[(n+l.length)%l.length].focus()}
+function press(){const a=document.activeElement;if(a?.matches('[data-nav]'))a.click();else foc($('#screen [data-nav]'))}
+document.addEventListener('keydown',e=>{const k=e.key;
+ if(state==='start'&&!/^(Tab|Shift|Control|Alt|Meta|Enter| |F\d+)$/.test(k)){e.preventDefault();return go('boot')}
+ if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();move(k==='ArrowDown'?1:-1,true)}
+ else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();move(k==='ArrowRight'?1:-1)}
+ else if(k==='Backspace'||(k==='Escape'&&!$('#dlg').open)){e.preventDefault();back()}
+ else if(k==='Enter'&&document.activeElement===document.body)press()});
+$('#back').onclick=back;$('#ok').onpointerdown=e=>{e.preventDefault();press()};
+$('#press').textContent=t.press;foc($('#press'));
+let held='';function pads(){let g;try{g=[...navigator.getGamepads()].find(Boolean)}catch{}if(!g)return;const b=i=>g.buttons[i]?.pressed,y=g.axes[1]||0,x=g.axes[0]||0;
+ const k=b(12)||y<-.6?'u':b(13)||y>.6?'d':b(14)||x<-.6?'l':b(15)||x>.6?'r':b(0)||b(9)?'a':b(1)?'b':'';
+ if(k&&k!==held)({u:()=>move(-1,true),d:()=>move(1,true),l:()=>move(-1),r:()=>move(1),a:()=>$('#dlg').open?$('#dc').click():press(),b:back})[k]();held=k}
+
+/* ---------- 3D-Szene: 1 Einheit = 1 Pixel, Positionen kommen aus dem DOM ---------- */
+let now=0,bootAt=0,measure=()=>{};
+try{
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,10,9000);let W,H;
+S.add(new THREE.AmbientLight(0xffffff,.62));const sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(-.5,.8,1);S.add(sun);
+const G=(p=S)=>{const g=new THREE.Group();p.add(g);return g};
+// weiches Licht als Sprite
+const gc=document.createElement('canvas');gc.width=gc.height=128;{const x=gc.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.1,'#d8f2ff');g.addColorStop(.24,'rgba(60,160,255,.62)');g.addColorStop(.55,'rgba(10,80,230,.2)');g.addColorStop(1,'rgba(0,20,120,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+const glowT=new THREE.CanvasTexture(gc),glow=(o=1,c=0xffffff)=>new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:o}));
+// Glas: Kanten leuchten staerker als Flaechen
+const glass=(c,a=.12)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(c)},a:{value:a}},
+ vertexShader:'varying vec3 n,v;varying vec2 u;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);u=uv;gl_Position=projectionMatrix*p;}',
+ fragmentShader:'uniform vec3 c;uniform float a;varying vec3 n,v;varying vec2 u;void main(){float f=pow(1.-abs(dot(n,v)),2.);vec2 e=min(u,1.-u);float r=smoothstep(.045,0.,min(e.x,e.y));float s=max(0.,dot(n,normalize(vec3(-.5,.8,.6))));gl_FragColor=vec4(c*(.75+s)+r*.35,a+f*.34+r*.3+s*.12);}'});
+const box=new THREE.BoxGeometry(1,1,1);
+
+// Menü: sieben Lichter mit Schweif
+const orbs=G(),N=7,TR=11,O=[];for(let i=0;i<N;i++)for(let j=0;j<TR;j++){const s=glow((1-j/TR)**2*(j?.2:1));s.scale.setScalar(j?.4*(1-j/TR*.6):.5);orbs.add(s);O.push(s)}
+// Über mich: Porträt zwischen Glaswürfeln
+const tex=(src,w,h,bg,pad=0,cover)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);const T=new THREE.CanvasTexture(c);T.anisotropy=8;const im=new Image;im.onload=()=>{const f=cover?Math.max:Math.min,k=f((w-2*pad)/im.width,(h-2*pad)/im.height),a=im.width*k,b=im.height*k;x.drawImage(im,(w-a)/2,cover?0:(h-b)/2,a,b);T.needsUpdate=true};im.src='img/'+src;return T};
+const solid=c=>new THREE.MeshPhongMaterial({color:c,shininess:60,specular:0x555555}),pic=T=>new THREE.MeshPhongMaterial({map:T,shininess:40,specular:0x333333});
+const slab=(w,h,d,front,side,backT)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,side,side,front,backT||front].map(m=>m.isMaterial?m:solid(m)));
+const coin=(front,side)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.13,56),[solid(side),pic(front),pic(front)]);m.geometry.rotateY(Math.PI/2);m.geometry.rotateX(Math.PI/2);const g=new THREE.Group();g.add(m);return g};
+const me=G(),face=slab(.74,1.08,.05,pic(tex('portrait.jpg',512,748,'#ddd',0,true)),0x3d6fae);me.add(face);
+const cubes=[[-.72,.62,-.2,.3],[.7,.55,-.35,.24],[-.78,-.22,.1,.24],[.72,-.42,.1,.32],[-.5,-.78,-.2,.2],[.24,.85,-.4,.18]].map(([x,y,z,s],i)=>{const m=new THREE.Mesh(box,glass(i%2?0x3b6cff:0x35b6ff));m.position.set(x,y,z);m.scale.setScalar(s);me.add(m);return m});
+// Systemkonfiguration: zwölf Stäbe zeigen die Stunde
+const ring=G(),rods=[...Array(12)].map((_,i)=>{const p=G(ring),m=new THREE.Mesh(new THREE.BoxGeometry(.12,.44,.12),glass(0x2f8fff));m.position.y=.6;p.rotation.z=-(i+1)*Math.PI/6;p.add(m);return m}),core=glow(.8);core.scale.setScalar(.7);ring.add(core);
+// Spielstände
+const icons={},add=(k,m)=>{const g=G(),spin=G(g),h=glow(.0);h.material.color.set(0xffffff);h.position.set(0,-.5,-.6);h.scale.set(1.8,.6,1);g.add(h);spin.add(m);icons[k]={g,spin,h,k:0,x:0,y:0,s:1,on:0,seed:Object.keys(icons).length}};
+{const f=pic(tex('i-kassa.png',256,256,'#000'));add('kassa',slab(.78,.78,.78,f,f))}
+add('social',coin(tex('i-social.png',256,256,'#4F46E5'),0x352fb0));
+add('issue',slab(1.12,.66,.12,pic(tex('i-issue.png',1024,604,'#00060d',40)),0x0b8fe6));
+add('blink',slab(.52,1.08,.07,pic(tex('blink.jpg',420,872,'#000',10,true)),0x3a3560,pic(tex('i-blink.png',420,872,'#0d0a2c',40))));
+add('luna',coin(tex('i-luna.png',256,256,'#7c1f2b',58),0xd9b56c));
+for(const [k,b,s] of [['fluency','#d97757',0xa84f33],['cc101','#d97757',0xa84f33],['ccaction','#629a87',0x3f7061]])add(k,slab(1.06,.73,.08,pic(tex(k+'.jpg',700,480,b,0,true)),s));
+add('ecdl',slab(1.06,.62,.08,pic(tex('ecdl.jpg',700,410,'#fff',40)),0x1f9ec4));add('compose',slab(.86,.86,.12,pic(tex('compose.jpg',512,512,'#fff')),0x145c72));
+
+// Startbild: jeder Turm ist ein Projekt oder Zertifikat
+const B=new THREE.Scene(),BC=new THREE.PerspectiveCamera(50,1,.1,200);B.fog=new THREE.FogExp2(0x061433,.05);B.background=new THREE.Color(0x061433);
+B.add(new THREE.AmbientLight(0x3a5a9a,.5));const pl=new THREE.PointLight(0x6db4ff,2.6,30);pl.position.set(0,3,0);B.add(pl);const pd=new THREE.DirectionalLight(0x88aaff,.5);pd.position.set(-1,2,1);B.add(pd);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshPhongMaterial({color:0x0a1836,shininess:10}));floor.rotation.x=-Math.PI/2;B.add(floor);
+const hs=[...projects.map(p=>p.tech.length*.62),2.4,2.1,2.7,1.6,1.9],tm=new THREE.MeshPhongMaterial({color:0x9fb4d8,shininess:80,specular:0x6688bb}),em=new THREE.LineBasicMaterial({color:0x9fd4ff,transparent:true,opacity:.45});
+hs.forEach((h,i)=>{const a=i*2.4,r=2.1+i*.62,m=new THREE.Mesh(new THREE.BoxGeometry(1,h,1),tm);m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),em));B.add(m)});
+const fog=[...Array(9)].map((_,i)=>{const s=glow(.2,0x4a8cff);s.scale.setScalar(9+i%3*3);s.position.set(Math.cos(i*2)*i*.7,1+i%3*.8,Math.sin(i*2)*i*.7);B.add(s);return s});
+const fly=[...Array(5)].map(()=>{const s=glow(.9);s.scale.setScalar(.7);B.add(s);return s});
+
+const at={};measure=()=>{
+ const r=e=>{const b=e.getBoundingClientRect();return{x:b.left+b.width/2-W/2,y:H/2-b.top-b.height/2,s:Math.min(b.width,b.height)}};
+ at.stage=null;for(const k in icons)icons[k].at=null;
+ const st=$('.stage');if(st)at.stage=r(st);
+ all('[data-icon]').forEach(e=>{const big=e===st,q=r(e.querySelector('i')||e);icons[e.dataset.icon].at={...q,s:big?Math.min(q.s*.6,300):Math.min(q.s*.8,185),e:big?null:e}})};
+const size=()=>{W=innerWidth;H=innerHeight;R.setSize(W,H,false);for(const c of[C,BC]){c.aspect=W/H}C.position.z=H/2/Math.tan(Math.PI/12);BC.fov=W<H?70:50;C.updateProjectionMatrix();BC.updateProjectionMatrix();measure()};
+addEventListener('resize',size);size();document.fonts.ready.then(()=>measure());
+const grp=(g,on,f,dt)=>{g.k=(g.k||0)+((on?1:0)-(g.k||0))*Math.min(1,dt*6);g.visible=g.k>.01;if(on&&at.stage)g.p=at.stage;if(g.p){g.position.set(g.p.x,g.p.y,0);g.scale.setScalar(Math.max(.001,Math.min(g.p.s*f,340*f)*g.k))}};
+let last=0;const tick=ms=>{
+ const dt=Math.min(.05,(ms-last)/1000||0);last=ms;now=ms/1000;const T=calm?2:now;pads();
+ if(state==='start'||state==='boot'){
+  const q=state==='boot'?Math.min(1,(now-bootAt)/3.2):0,e=q*q*(3-2*q),a=T*.09+e*1.6,d=11-e*9.6;
+  BC.position.set(Math.cos(a)*d,6.6+e*9,Math.sin(a)*d);BC.lookAt(0,1.6-e*1.6-(1-e)*1.9,0);
+  fly.forEach((s,i)=>s.position.set(Math.cos(T*.7+i*1.26)*(3+i*.5),1.6+Math.sin(T+i)*1.1,Math.sin(T*.7+i*1.26)*(3+i*.5)));
+  R.render(B,BC)
+ }else{
+  grp(orbs,state==='menu'||state==='contact',.62,dt);grp(me,state==='about',W<700?.5:.62,dt);grp(ring,state==='config',.44,dt);
+  const E=new THREE.Euler();O.forEach((s,n)=>{const i=n/TR|0,j=n%TR,u=T-j*.034,a=u*1.5+i*(Math.PI*2/N)*(.86+.14*Math.sin(u*.45));s.position.set(Math.cos(a)*.52,Math.sin(a)*.52,0);E.set(Math.sin(u*.5)*1.05,Math.cos(u*.37)*.9,u*.2);s.position.applyEuler(E)});
+  face.rotation.y=Math.sin(T*.6)*.42;face.rotation.x=Math.sin(T*.43)*.07;
+  cubes.forEach((c,i)=>{c.rotation.set(T*.3+i,T*.4+i*2,0);c.position.y+=Math.sin(T+i)*.0004});
+  const hr=new Date().getHours()%12;ring.rotation.set(Math.sin(T*.4)*.35,Math.cos(T*.33)*.45,0);rods.forEach((m,i)=>{const on=(i+1)%12===hr;m.rotation.y=T*.6+i*.3;m.material.uniforms.a.value=on?.6:.09;m.material.uniforms.c.value.set(on?0x9ff0ff:0x2f8fff)});
+  for(const k in icons){const o=icons[k],p=o.at;const f=Math.min(1,dt*7);
+   if(p){if(o.k<.02){o.x=p.x;o.y=p.y;o.s=p.s}o.x+=(p.x-o.x)*f;o.y+=(p.y-o.y)*f;o.s+=(p.s-o.s)*f}
+   o.k+=((p?1:0)-o.k)*f;const sel=p&&(!p.e||p.e===document.activeElement);o.on+=((sel?1:0)-o.on)*f;
+   o.g.visible=o.k>.01;o.g.position.set(o.x,o.y+Math.sin(T*1.7+o.seed)*o.s*.03,0);o.g.scale.setScalar(Math.max(.001,o.s*o.k*(1+o.on*.14)));
+   if(sel)o.a=(o.a||0)+(calm?0:dt*1.15);else{o.a=(o.a||0)%(Math.PI*2);if(o.a>Math.PI)o.a-=Math.PI*2;o.a*=1-f*.6}
+   o.spin.rotation.set(.16,(o.a||0)-.38,0);o.h.material.opacity=o.on*.6}
+  R.render(S,C)}
+ requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}catch(e){console.error('3D aus:',e)}
+}
+</script></body></html>

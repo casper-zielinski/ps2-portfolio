@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "title": "Casper Zielinski, Software Developer",
+    "description": "Portfolio działające jak menu konsoli z lat 2000."
+  },
+  "menu": {
+    "about": "O mnie",
+    "projects": "Projekty",
+    "certificates": "Certyfikaty",
+    "contact": "Kontakt",
+    "settings": "Konfiguracja systemu"
+  },
+  "controls": {
+    "start": "Naciśnij start",
+    "select": "Wybierz",
+    "back": "Wstecz",
+    "navigate": "Nawigacja"
+  },
+  "memoryCard": {
+    "title": "Karta pamięci",
+    "saves": "zapisów gry"
+  },
+  "about": {
+    "intro": "Jestem pasjonatem programowania, obecnie studiuję Mobile Software Development na FH Joanneum. Moja przygoda z tworzeniem stron internetowych rozpoczęła się od głębokiego zainteresowania tworzeniem przyjaznych użytkownikowi i atrakcyjnych wizualnie aplikacji.",
+    "tabs": {
+      "profile": "Profil",
+      "skills": "Umiejętności",
+      "path": "Ścieżka"
+    },
+    "skills": {
+      "languages": "Języki",
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend",
+      "data": "Dane i chmura",
+      "tools": "Narzędzia"
+    },
+    "path": {
+      "today": "dziś",
+      "study": "B.Sc. Mobile Software Development, FH JOANNEUM Graz",
+      "internship": "Fullstack Developer (praktyki), FH JOANNEUM Graz",
+      "school": "Matura z rozszerzoną informatyką, BORG Dreierschützengasse Graz"
+    }
+  },
+  "projects": {
+    "live": "Uruchom",
+    "code": "Kod źródłowy",
+    "backend": "Kod backendu",
+    "items": {
+      "smartKasse": {
+        "title": "SmartKassa",
+        "description": "Zgodna z RKSV kasa fiskalna i system zarządzania kursami dla austriackich firm taksówkarskich. Z uwierzytelnianiem JWT, generowaniem paragonów i natywną aplikacją mobilną via Capacitor.",
+        "details": "Ten projekt powstał podczas praktyk na FH JOANNEUM i jest prototypem „SmartKassa”, produktu naszego startupu Zynqly: nowoczesnego systemu kasowego dla taksówek. Pomaga austriackim firmom taksówkarskim zachować zgodność z przepisami i upraszcza codzienną pracę. Kierowcy zarządzają kursami i wystawiają paragony w natywnej aplikacji mobilnej, a backend obsługuje uwierzytelnianie i przechowywanie danych.",
+        "features": [
+          "Kasa fiskalna zgodna z RKSV",
+          "Zarządzanie kursami dla firm taksówkarskich",
+          "Uwierzytelnianie JWT",
+          "Generowanie paragonów",
+          "Natywna aplikacja mobilna via Capacitor"
+        ]
+      },
+      "socialMediaApp": {
+        "title": "Aplikacja mediów społecznościowych z AI",
+        "description": "Interaktywna platforma społecznościowa z postami w czasie rzeczywistym, komentarzami, zagnieżdżonymi odpowiedziami i aktualizacjami polubień na żywo. Z uwierzytelnianiem i logowaniem gościa",
+        "details": "Platforma społecznościowa oparta na interakcji w czasie rzeczywistym. Użytkownicy mogą publikować posty, komentować, odpowiadać w zagnieżdżonych wątkach i widzieć polubienia na żywo, a logowanie gościa pozwala szybko wypróbować aplikację.",
+        "features": [
+          "Posty i komentarze w czasie rzeczywistym",
+          "Zagnieżdżone odpowiedzi",
+          "Aktualizacje polubień na żywo",
+          "Uwierzytelnianie i logowanie gościa"
+        ]
+      },
+      "issueTracker": {
+        "title": "Tracker problemów",
+        "description": "Narzędzie do zarządzania projektami do śledzenia problemów, błędów i zadań z zarządzaniem statusem, poziomami priorytetów i przypisaniami użytkowników",
+        "details": "Narzędzie do zarządzania projektami, które pomaga śledzić pracę. Zgłoszenia przechodzą przez statusy, mają priorytety i mogą być przypisane do użytkowników, dzięki czemu zespół wie, co jest otwarte i kto za to odpowiada.",
+        "features": [
+          "Śledzenie problemów, błędów i zadań",
+          "Zarządzanie statusem",
+          "Poziomy priorytetów",
+          "Przypisania użytkowników"
+        ]
+      },
+      "blink": {
+        "title": "Blink",
+        "description": "Blink to natywna aplikacja na Androida, stworzona w ramach przedmiotu „Mobile Platforms” (ćwiczenie 4) na FH JOANNEUM. Prezentuje nowoczesny interfejs użytkownika zbudowany w Jetpack Compose, zgodny z zasadami Material Design 3.",
+        "details": "Blink powstał wspólnie z kolegą z zespołu jako projekt na FH JOANNEUM i jest minimalistycznym klientem mediów społecznościowych, który pozwala pisać aktualizacje statusu i poruszać się między Home, Wyszukiwaniem i Kontem. Jako backend wykorzystuje Firebase, a do przesyłania i przechowywania zdjęć Cloudinary – z naciskiem na czystą implementację w Compose i logikę interfejsu.",
+        "features": [
+          "Napisana w całości w Jetpack Compose (bez XML)",
+          "Firebase jako backend",
+          "Przesyłanie i przechowywanie zdjęć w Cloudinary",
+          "Komponenty Material 3 i dynamiczne motywy",
+          "Rozdzielenie widoku i modelu w stylu MVVM"
+        ]
+      },
+      "restaurant": {
+        "title": "Taverna Luna",
+        "description": "Strona restauracji z menu online i rezerwacją stolików, wspierana przez RESTful API zarządzające rezerwacjami, stolikami i klientami.",
+        "details": "Pełnostackowy system zarządzania restauracją, podzielony na frontend w React i backend w Spring Boot. Goście mogą przeglądać menu i rezerwować stolik, a REST API zapisuje rezerwacje, stoliki i klientów w bazie danych PostgreSQL.",
+        "features": [
+          "Menu online",
+          "Rezerwacja stolika z formularzem i stroną potwierdzenia",
+          "RESTful API dla rezerwacji, stolików i klientów",
+          "Spring Data JPA z bazą danych PostgreSQL",
+          "Warstwowy backend z kontrolerami, serwisami, repozytoriami i DTO",
+          "Oddzielne repozytoria frontendu i backendu"
+        ]
+      }
+    }
+  },
+  "certificates": {
+    "badge": "Zobacz certyfikat",
+    "items": {
+      "aiFluencyForBuilders": {
+        "title": "AI Fluency for Builders",
+        "issuer": "Claude Academy",
+        "description": "Ten kurs pozwala builderom rozwijać kompetencje w zakresie AI, a dzięki temu zwiększać wpływ i efektywność, zachowując odpowiedzialność za cały proces od problemu do dostarczonego rozwiązania. Obejmuje model 4D (Delegation, Description, Discernment, Diligence), mocne strony i granice obecnej AI, pisanie testów akceptacyjnych przed powstaniem jakiegokolwiek kodu, przekładanie potrzeb użytkownika na precyzyjne polecenia dla AI, ocenę pracy wygenerowanej przez AI według pięciu perspektyw (poprawność, jakość, dopasowanie, doświadczenie i odpowiedzialność) oraz decyzję: dostarczyć, naprawić czy zatrzymać."
+      },
+      "claudeCode101": {
+        "title": "Claude Code 101",
+        "issuer": "Claude Academy",
+        "description": "Agentowe narzędzie do programowania, które działa w Twoim terminalu. Kurs obejmuje podstawy Claude Code: pętlę agentową, zarządzanie oknem kontekstu, narzędzia i uprawnienia, skuteczne promptowanie w trybie Plan Mode oraz workflow Explore → Plan → Code → Commit. Omawia także CLAUDE.md jako trwałą pamięć projektu, własne subagenty, integrację serwerów MCP oraz hooki zapewniające deterministyczną kontrolę nad formatowaniem i powiadomieniami."
+      },
+      "claudeCodeInAction": {
+        "title": "Claude Code in Action",
+        "issuer": "Claude Academy",
+        "description": "Długie, w dużej mierze samodzielne sesje Claude Code, którym możesz zaufać: kieruj, konfiguruj, automatyzuj i weryfikuj. Kurs obejmuje określanie zakresu pracy w trybie Plan Mode, kontrolowanie kompaktowania kontekstu i korzystanie z menu rewind; pisanie zwięzłego pliku CLAUDE.md, pakowanie powtarzalnych procedur jako skills, dobór trybu uprawnień i wymuszanie reguł za pomocą hooków; automatyzację powtarzalnej pracy dzięki zaplanowanym zadaniom w chmurze, trybowi headless, zarządzanemu code review i akcji GitHub; a także weryfikację nienadzorowanych przebiegów, bramkowanie tur na podstawie rzeczywistych wyników testów oraz pakowanie sprawdzonej konfiguracji jako pluginu dla całego zespołu."
+      },
+      "ecdlStandard": {
+        "title": "Certyfikat ECDL Standard",
+        "issuer": "Austriackie Towarzystwo Informatyczne (OCG)",
+        "description": "ECDL, dziś ICDL (International Certification of Digital Literacy), to międzynarodowo uznawany certyfikat standardowy potwierdzający podstawowe i praktyczne umiejętności cyfrowe. Poziom Standard obejmuje siedem modułów: Podstawy pracy z komputerem, Podstawy pracy w sieci, Przetwarzanie tekstów, Arkusze kalkulacyjne, Prezentacje, Współpraca online i Bezpieczeństwo IT. Zdobyłem go w BORG Dreierschützengasse."
+      },
+      "googleDeveloperProgram": {
+        "title": "Google Developer Program: Jetpack Compose Essentials",
+        "issuer": "Google Developer Program",
+        "description": "Mój profil w Google Developer Program z odznaką Jetpack Compose Essentials. Zdobywa się ją po ukończeniu ścieżki nauki Google dotyczącej tworzenia interfejsów użytkownika na Androida z Jetpack Compose. Oprócz niej zdobyłem także inne odznaki, które znajdziesz na moim profilu."
+      }
+    }
+  },
+  "settings": {
+    "language": "Język",
+    "sound": "Dźwięk",
+    "scanlines": "Scanlines",
+    "on": "Wł.",
+    "off": "Wył.",
+    "inspiredBy": "Inspiracja:"
+  },
+  "cv": {
+    "save": "Zapisz CV (po niemiecku)",
+    "saving": "Zapisywanie …",
+    "savingHint": "Nie wyjmuj karty pamięci.",
+    "saved": "Zapisano",
+    "savedHint": "CV znajduje się w pobranych plikach.",
+    "failed": "Nie zapisano",
+    "failedHint": "Pobieranie przerwano lub nie jest możliwe w tym widoku."
+  }
+}

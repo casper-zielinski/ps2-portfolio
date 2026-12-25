@@ -1,0 +1,6 @@
+node_modules
+.next
+docs/mockup
+package-lock.json
+AGENTS.md
+next-env.d.ts
