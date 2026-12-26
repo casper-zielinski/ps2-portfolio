@@ -4,13 +4,13 @@
 
 **Kein Lebenslauf zum Scrollen, sondern eine Konsole zum Einschalten.**
 
-Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedienbar wie ein Konsolen-Menü der 2000er.
+Ein vom PS2-Menü inspiriertes Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), mit Intro, Memory Cards und Systemkonfiguration.
 
 [![CI](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml)
 
 <img src="./docs/media/demo.webp" alt="Intro mit Kameraflug über ein Blockfeld, sieben Lichter öffnen sich zum Hauptmenü, dann die Memory Card mit den Projekten" width="800">
 
-[Interaktives Mockup ausprobieren](https://claude.ai/artifact/4ekuu91s7yHnAm2v2QoaQr)
+**Interaktive Mockups:** [Intro und Menü](https://claude.ai/artifact/1CJFfLR35uRXkf6PzgQjU5) · [Erste Version der ganzen Seite](https://claude.ai/artifact/4ekuu91s7yHnAm2v2QoaQr)
 
 </div>
 
@@ -91,4 +91,4 @@ messages/           Texte: de, en, pl
 
 ## Credits
 
-Inspiriert vom Portfolio auf [imsaud.me](https://www.imsaud.me/). Code, Grafiken und Sounds sind eigenständig. Fan-Projekt ohne Verbindung zu Sony; „PlayStation" und „PS2" sind Marken von Sony Interactive Entertainment.
+Inspiriert vom Menü der PlayStation 2 und vom Portfolio auf [imsaud.me](https://www.imsaud.me/). Code, Grafiken und Sounds sind eigenständig. Fan-Projekt ohne Verbindung zu Sony; „PlayStation" und „PS2" sind Marken von Sony Interactive Entertainment.
