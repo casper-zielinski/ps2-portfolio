@@ -12,7 +12,7 @@ Projektbeschreibung: @README.md. Meilensteine und Entscheidungen: @docs/PLAN.md.
 - Es gibt genau eine `<Canvas>` (`components/scene/Scene.tsx`). Screens fügen dort Gruppen hinzu.
 - three.js nur in `components/scene` importieren. Rechenlogik ohne three.js gehört nach `lib/` und bekommt Tests.
 - Animationen respektieren `prefers-reduced-motion`.
-- Nicht committen: CV mit Handynummer, ungekürztes ECDL-Zertifikat (Geburtsdatum).
+- Nicht committen: ungekürztes ECDL-Zertifikat (Geburtsdatum).
 - Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `style:`, `chore:`, englisch, Verb klein, ohne Punkt.
 
 Vor dem Commit: `npm run format && npm run lint && npm run typecheck && npm test`.

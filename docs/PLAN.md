@@ -67,6 +67,4 @@ Fertig, wenn Projekte und Zertifikate auf 390 px und 1440 px wie im Prototyp aus
 
 ## Offen
 
-- **CV für die öffentliche Version:** Die aktuelle PDF enthält die Handynummer und ist deshalb absichtlich nicht im Repo. Sie bliebe sonst in der Git-Historie, auch wenn das Repo später öffentlich wird.
-- **CV auf EN und PL:** Die alten Versionen verwenden oder neu erstellen?
 - **Domain:** Alte Vercel-URL übernehmen oder neue Adresse?

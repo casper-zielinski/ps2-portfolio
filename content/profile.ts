@@ -34,3 +34,9 @@ export const path = [
   { key: "internship", from: "09/2025", to: "10/2026" },
   { key: "school", from: "2020", to: "2024" },
 ] as const;
+
+export const cv = {
+  de: "/cv/Casper_Zielinski_CV_DE.pdf",
+  en: "/cv/Casper_Zielinski_CV_EN.pdf",
+  pl: "/cv/Casper_Zielinski_CV_PL.pdf",
+} as const;
