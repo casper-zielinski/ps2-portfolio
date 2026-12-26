@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
+import { sounds, unlockSound } from "@/lib/sound";
 import { BOOT_SECONDS, useConsole } from "@/lib/store";
 
 const ignored = /^(Tab|Shift|Control|Alt|Meta|F\d+)$/;
@@ -14,8 +15,11 @@ export function Boot() {
   useEffect(() => {
     const advance = () => {
       const { phase, startBoot, finishBoot } = useConsole.getState();
-      if (phase === "start") startBoot();
-      else finishBoot();
+      if (phase === "start") {
+        unlockSound();
+        sounds.boot();
+        startBoot();
+      } else finishBoot();
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || ignored.test(e.key) || e.ctrlKey || e.metaKey) return;

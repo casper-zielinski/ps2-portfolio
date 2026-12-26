@@ -3,10 +3,14 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { nextIndex, parentPath, type Direction } from "./navigation";
+import { sounds, unlockSound } from "./sound";
 import { useConsole } from "./store";
 
 // Zuletzt gewählter Eintrag je Screen, damit "Zurück" dort wieder landet
 const remembered = new Map<string, string>();
+
+// Vom Code gesetzter Fokus soll nicht klicken
+let silent = false;
 
 const entries = () =>
   [
@@ -80,7 +84,9 @@ export function useNavigation() {
     const list = entries();
     const key = remembered.get(pathname);
     const target = list.find((el) => el.dataset.nav === key) ?? list[0];
+    silent = true;
     target?.focus({ preventScroll: true });
+    silent = false;
   }, [pathname, ready]);
 
   useEffect(() => {
@@ -90,7 +96,10 @@ export function useNavigation() {
       const dialog = document.querySelector<HTMLDialogElement>("dialog[open]");
       if (dialog) return dialog.close();
       const parent = parentPath(pathname);
-      if (parent) router.push(parent);
+      if (parent) {
+        sounds.back();
+        router.push(parent);
+      }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -110,6 +119,13 @@ export function useNavigation() {
     const onFocusIn = () => {
       const el = active();
       if (el?.closest("main")) remembered.set(pathname, el.dataset.nav!);
+      if (el && !silent) sounds.move();
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Element;
+      if (target.closest("[data-nav]")) sounds.select();
+      else if (target.closest("footer a")) sounds.back();
     };
 
     const onPointerOver = (e: PointerEvent) => {
@@ -153,15 +169,23 @@ export function useNavigation() {
     };
     if (navigator.getGamepads?.().some(Boolean)) startPolling();
 
+    silent = true;
     onFocusIn();
+    silent = false;
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("click", onClick);
+    document.addEventListener("pointerdown", unlockSound);
+    document.addEventListener("keydown", unlockSound);
     document.addEventListener("pointerover", onPointerOver);
     window.addEventListener("gamepadconnected", startPolling);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("pointerdown", unlockSound);
+      document.removeEventListener("keydown", unlockSound);
       document.removeEventListener("pointerover", onPointerOver);
       window.removeEventListener("gamepadconnected", startPolling);
     };
