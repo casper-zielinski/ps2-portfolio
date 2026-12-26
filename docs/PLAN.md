@@ -30,39 +30,41 @@ Ein Spaß-Portfolio, das sich wie das Menü einer Konsole der 2000er bedient. Re
 - [x] Lichter des Hauptmenüs als erste R3F-Szene
 - [x] Tests, Lint, Prettier, CI
 
-### M1: Menü und Navigation
+### M1: Menü und Navigation (erledigt)
 
-- [ ] Store für Auswahl und Einstellungen (Einstellungen in `localStorage`)
-- [ ] Eingabe-Hook: Pfeiltasten, Enter, Esc, Maus, Touch, Gamepad
-- [ ] Menü-Optik, Fußzeile mit Tastenhinweisen, Scanlines
-- [ ] Fokus beim Seitenwechsel setzen und beim Zurückgehen wiederherstellen
+- [x] Store für Auswahl und Einstellungen (Einstellungen in `localStorage`)
+- [x] Eingabe-Hook: Pfeiltasten, Enter, Esc, Maus, Touch, Gamepad
+- [x] Menü-Optik, Fußzeile mit Tastenhinweisen, Scanlines
+- [x] Fokus beim Seitenwechsel setzen und beim Zurückgehen wiederherstellen
 
 Fertig, wenn man die ganze Seite nur mit Pfeiltasten, Enter und Esc bedienen kann.
 
-### M2: Memory Cards
+### M2: Memory Cards (erledigt)
 
-- [ ] Spielstand-Icons in 3D (Würfel, Münze, Karte, Handy), an HTML-Position verankert
-- [ ] Projekte und Zertifikate als Raster, Detailansicht mit großem Icon
-- [ ] Mobile-Layout
+- [x] Spielstand-Icons in 3D (Würfel, Münze, Karte, Handy), an HTML-Position verankert
+- [x] Projekte und Zertifikate als Raster, Detailansicht mit großem Icon
+- [x] Mobile-Layout
 
 Fertig, wenn Projekte und Zertifikate auf 390 px und 1440 px wie im Prototyp aussehen.
 
-### M3: Über mich, Kontakt, Systemkonfiguration
+### M3: Über mich, Kontakt, Systemkonfiguration (erledigt)
 
-- [ ] Porträt mit Glaswürfeln, Tabs für Profil, Skills, Werdegang
-- [ ] Speicherdialog mit CV-Download
-- [ ] Stab-Uhr, Schalter für Sprache, Sound, Scanlines
+- [x] Porträt mit Glaswürfeln, Tabs für Profil, Skills, Werdegang
+- [x] Speicherdialog mit CV-Download
+- [x] Stab-Uhr, Schalter für Sprache, Sound, Scanlines
 
-### M4: Boot-Sequenz und Sound
+### M4: Boot-Sequenz und Sound (erledigt)
 
-- [ ] Startbild mit Türmen, Kamerafahrt, überspringbar, nur beim ersten Besuch
-- [ ] Menü-Sounds und leise Hintergrundfläche
+- [x] Startbild mit Türmen, Kamerafahrt, überspringbar, einmal pro Browser-Tab
+- [x] Menü-Sounds und leise Hintergrundfläche
 
 ### M5: Launch
 
 - [ ] Lighthouse mobil: Performance über 85, Accessibility über 95
-- [ ] `prefers-reduced-motion` und Betrieb ohne WebGL geprüft
-- [ ] OG-Bild, Favicon, Vercel-Deployment
+- [x] Betrieb ohne WebGL und ohne JavaScript geprüft
+- [x] OG-Bild, Favicon
+- [ ] Gamepad mit echtem Controller testen
+- [ ] Vercel-Deployment
 - [ ] Repo auf öffentlich stellen
 
 ## Offen
