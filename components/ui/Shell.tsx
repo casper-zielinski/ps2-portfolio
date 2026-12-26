@@ -24,10 +24,11 @@ export function Shell({
 
   useEffect(() => {
     useConsole.persist.rehydrate();
-    // Das Inline-Skript im Layout hat schon entschieden, ob gebootet wird
-    if (document.documentElement.dataset.booted) {
-      useConsole.getState().skipBoot();
-    }
+    // Das Inline-Skript im Layout hat schon entschieden, ob gebootet wird.
+    // 404-Seiten rendert Next.js erst im Browser, dort läuft es nicht.
+    const { booted } = document.documentElement.dataset;
+    if (booted || pathname !== "/") useConsole.getState().skipBoot();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- nur beim Laden
   }, []);
 
   // Vor dem Fokus-Effekt: Erst sichtbar machen, dann auswählen

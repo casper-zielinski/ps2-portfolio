@@ -91,7 +91,7 @@
 }
 
 @utility keycap {
-  @apply rounded-[3px] border border-black px-2 py-1.5 text-[13px] leading-none font-bold;
+  @apply rounded-[3px] border border-black px-2 py-1.5 font-sans text-[13px] leading-none font-bold;
   color: #e9e2a0;
   background: linear-gradient(#4b4c50, #202124);
   box-shadow: inset 0 1px #fff4;
