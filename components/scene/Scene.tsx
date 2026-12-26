@@ -1,14 +1,20 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { usePathname } from "@/i18n/navigation";
+import { Anchored } from "./Anchored";
 import { Orbs } from "./Orbs";
+import { PixelCamera } from "./PixelCamera";
 
+/** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
 export default function Scene() {
-  const pathname = usePathname();
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 6], fov: 45 }}>
-      <Orbs visible={pathname === "/"} />
+    <Canvas flat linear dpr={[1, 2]}>
+      <PixelCamera />
+      <ambientLight intensity={2} />
+      <directionalLight position={[-0.5, 0.8, 1]} intensity={2.3} />
+      <Anchored id="orbs" factor={0.62} max={340}>
+        <Orbs />
+      </Anchored>
     </Canvas>
   );
 }

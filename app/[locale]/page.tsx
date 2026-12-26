@@ -1,8 +1,9 @@
 import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { Anchor } from "@/components/ui/Anchor";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
 const entries = [
   "about",
@@ -16,13 +17,20 @@ export default function MenuPage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(use(params).locale as Locale);
   const t = useTranslations("menu");
   return (
-    <nav className="grid min-h-[80dvh] place-content-end justify-center text-center md:ml-[50%] md:place-content-center">
-      <h1 className="sr-only">Casper Zielinski</h1>
-      {entries.map((key) => (
-        <Link key={key} href={`/${key}`} className="text-dim py-1 text-3xl">
-          {t(key)}
-        </Link>
-      ))}
-    </nav>
+    <div className="animate-screen absolute inset-0 grid grid-rows-[46%_auto] content-start px-5 md:grid-cols-2 md:grid-rows-1 md:content-stretch md:items-center md:px-[5vw]">
+      <Anchor id="orbs" className="self-stretch" />
+      <nav className="flex flex-col items-center">
+        {entries.map((key) => (
+          <Link
+            key={key}
+            href={`/${key}`}
+            data-nav={key}
+            className="entry px-4 py-0.5 text-[clamp(25px,3.6vw,34px)]"
+          >
+            {t(key)}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }

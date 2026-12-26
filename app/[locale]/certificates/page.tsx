@@ -27,7 +27,7 @@ export default function CertificatesPage({
             </p>
             <p>{t(`certificates.items.${c.key}.description`)}</p>
             {c.link && (
-              <ExternalLink href={c.link}>
+              <ExternalLink nav="link" href={c.link}>
                 {t("certificates.badge")}
               </ExternalLink>
             )}

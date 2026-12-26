@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SceneRoot } from "@/components/scene/SceneRoot";
+import { Shell } from "@/components/ui/Shell";
 import { routing } from "@/i18n/routing";
 
 export const generateStaticParams = () =>
@@ -27,14 +28,11 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider>
           {/* Eine einzige Canvas, die beim Seitenwechsel bestehen bleibt */}
-          <SceneRoot />
-          <main className="relative mx-auto min-h-dvh max-w-5xl px-5 py-12">
-            {children}
-          </main>
+          <Shell scene={<SceneRoot />}>{children}</Shell>
         </NextIntlClientProvider>
       </body>
     </html>

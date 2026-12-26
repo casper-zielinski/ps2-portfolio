@@ -28,7 +28,9 @@ export default function SettingsPage({
       </ul>
       <p>
         {t("settings.inspiredBy")}{" "}
-        <ExternalLink href={credit.href}>{credit.label}</ExternalLink>
+        <ExternalLink nav="link" href={credit.href}>
+          {credit.label}
+        </ExternalLink>
       </p>
     </Screen>
   );

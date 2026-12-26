@@ -21,7 +21,9 @@ export default function ContactPage({
               {c.href.startsWith("mailto:") ? (
                 <a href={c.href}>{c.value}</a>
               ) : (
-                <ExternalLink href={c.href}>{c.value}</ExternalLink>
+                <ExternalLink nav="link" href={c.href}>
+                  {c.value}
+                </ExternalLink>
               )}
             </dd>
           </div>

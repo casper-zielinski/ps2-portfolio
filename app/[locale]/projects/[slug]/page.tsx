@@ -26,11 +26,17 @@ export default async function ProjectPage({
     <Screen title={title} back="/projects">
       <p className="flex flex-wrap gap-6 text-xl">
         {project.live && (
-          <ExternalLink href={project.live}>{t("live")}</ExternalLink>
+          <ExternalLink nav="link" href={project.live}>
+            {t("live")}
+          </ExternalLink>
         )}
-        <ExternalLink href={project.code}>{t("code")}</ExternalLink>
+        <ExternalLink nav="link" href={project.code}>
+          {t("code")}
+        </ExternalLink>
         {project.backend && (
-          <ExternalLink href={project.backend}>{t("backend")}</ExternalLink>
+          <ExternalLink nav="link" href={project.backend}>
+            {t("backend")}
+          </ExternalLink>
         )}
       </p>
       <p>{t(`items.${project.key}.description`)}</p>
