@@ -105,6 +105,19 @@
           "Geschichtetes Backend mit Controllern, Services, Repositories und DTOs",
           "Getrennte Repositories für Frontend und Backend"
         ]
+      },
+      "portfolio": {
+        "title": "Portfolio Website",
+        "description": "Mein klassisches Portfolio als moderne, responsive Website: Projekte, Skills, Zertifikate und Lebenslauf auf Deutsch, Englisch und Polnisch, mit hellem und dunklem Theme.",
+        "details": "Der Vorgänger dieser Konsole. Gestartet habe ich die Seite mit v0, dem KI-Website-Builder von Vercel, und sie danach mit Claude Code weiterentwickelt. Design und Inhalte habe ich selbst entschieden und die Ergebnisse geprüft. Projekte und Zertifikate liegen als Daten getrennt von den Übersetzungen, dadurch lassen sich neue Einträge leicht ergänzen.",
+        "features": [
+          "Helles und dunkles Theme mit Erkennung der Systemeinstellung",
+          "Drei Sprachen: Deutsch, Englisch und Polnisch",
+          "Responsive ab 320 px Breite",
+          "Lebenslauf direkt auf der Seite ansehen und herunterladen",
+          "Kontaktformular über EmailJS, ganz ohne eigenes Backend",
+          "GitHub-Statistiken und dezente Animationen"
+        ]
       }
     }
   },

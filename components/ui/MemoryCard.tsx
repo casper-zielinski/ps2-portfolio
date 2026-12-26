@@ -42,7 +42,12 @@ export function MemoryCard({
       </header>
       <ul
         data-grid
-        className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-2 px-5 pt-[3vh] pb-4 md:grid-cols-5 md:px-[5vw] md:pt-[17vh]"
+        style={
+          {
+            "--columns": `repeat(${files.length}, minmax(0, 1fr))`,
+          } as React.CSSProperties
+        }
+        className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-2 px-5 pt-[3vh] pb-4 md:grid-cols-(--columns) md:px-[5vw] md:pt-[17vh]"
       >
         {files.map((file) => (
           <li key={file.id}>

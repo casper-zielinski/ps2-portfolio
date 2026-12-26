@@ -105,6 +105,19 @@
           "Warstwowy backend z kontrolerami, serwisami, repozytoriami i DTO",
           "Oddzielne repozytoria frontendu i backendu"
         ]
+      },
+      "portfolio": {
+        "title": "Strona portfolio",
+        "description": "Moje klasyczne portfolio jako nowoczesna, responsywna strona: projekty, umiejętności, certyfikaty i CV po polsku, angielsku i niemiecku, z jasnym i ciemnym motywem.",
+        "details": "Poprzednik tej konsoli. Stronę zacząłem z v0, kreatorem stron AI od Vercel, a potem rozwijałem ją z Claude Code. Decyzje dotyczące projektu graficznego i treści podejmowałem sam i sprawdzałem wyniki. Projekty i certyfikaty są zapisane jako dane, oddzielnie od tłumaczeń, dzięki czemu łatwo dodać nowe wpisy.",
+        "features": [
+          "Jasny i ciemny motyw z wykrywaniem ustawień systemu",
+          "Trzy języki: polski, angielski i niemiecki",
+          "Responsywność od 320 px szerokości",
+          "Podgląd i pobieranie CV bezpośrednio na stronie",
+          "Formularz kontaktowy przez EmailJS, bez własnego backendu",
+          "Statystyki GitHub i subtelne animacje"
+        ]
       }
     }
   },

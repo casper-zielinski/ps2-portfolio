@@ -105,6 +105,19 @@
           "Layered backend with controllers, services, repositories and DTOs",
           "Separate frontend and backend repositories"
         ]
+      },
+      "portfolio": {
+        "title": "Portfolio Website",
+        "description": "My classic portfolio as a modern, responsive website: projects, skills, certificates and CV in English, German and Polish, with a light and a dark theme.",
+        "details": "The predecessor of this console. I kickstarted the site with v0, Vercel's AI website builder, and then developed it further with Claude Code. I made the design and content decisions myself and reviewed the results. Projects and certificates are stored as data, separate from the translations, which makes new entries easy to add.",
+        "features": [
+          "Light and dark theme with system preference detection",
+          "Three languages: English, German and Polish",
+          "Responsive from 320 px upwards",
+          "View and download the CV right on the page",
+          "Contact form via EmailJS, no backend of its own needed",
+          "GitHub statistics and subtle animations"
+        ]
       }
     }
   },

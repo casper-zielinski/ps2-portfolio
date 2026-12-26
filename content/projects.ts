@@ -5,6 +5,7 @@ export const projectKeys = [
   "issueTracker",
   "blink",
   "restaurant",
+  "portfolio",
 ] as const;
 export type ProjectKey = (typeof projectKeys)[number];
 
@@ -120,5 +121,25 @@ export const projects: Project[] = [
     live: "https://restaurant-bootstrap-gamma.vercel.app/",
     code: `${github}/Restaurant-Bootstrap`,
     backend: `${github}/Restaurant-Bootstrap-Backend`,
+  },
+  {
+    key: "portfolio",
+    slug: "portfolio-website",
+    shape: "coin",
+    colors: { face: "#e9f4fb", edge: "#1d6fae" },
+    icon: "/icons/portfolio.png",
+    shot: "/shots/portfolio.jpg",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "next-intl",
+      "Motion",
+      "EmailJS",
+    ],
+    live: "https://casperzielinski-portfolio.vercel.app/",
+    code: `${github}/v0-portfolio-website-build-with-AI`,
   },
 ];
