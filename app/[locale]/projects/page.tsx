@@ -1,10 +1,9 @@
 import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
-import { Screen } from "@/components/ui/Screen";
+import { setRequestLocale } from "next-intl/server";
+import { MemoryCard } from "@/components/ui/MemoryCard";
 import { projects } from "@/content/projects";
-import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
 export default function ProjectsPage({
   params,
@@ -12,16 +11,19 @@ export default function ProjectsPage({
   setRequestLocale(use(params).locale as Locale);
   const t = useTranslations();
   return (
-    <Screen title={t("menu.projects")}>
-      <ul className="space-y-2 text-xl">
-        {projects.map((p) => (
-          <li key={p.key}>
-            <Link href={`/projects/${p.slug}`}>
-              {t(`projects.items.${p.key}.title`)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Screen>
+    <MemoryCard
+      slot={1}
+      title={t("menu.projects")}
+      files={projects.map((p) => {
+        const title = t(`projects.items.${p.key}.title`);
+        return {
+          id: p.key,
+          href: `/projects/${p.slug}`,
+          title,
+          label: title,
+          image: p.icon,
+        };
+      })}
+    />
   );
 }

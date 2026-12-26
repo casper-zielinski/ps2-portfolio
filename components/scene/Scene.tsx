@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Anchored } from "./Anchored";
 import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
+import { ProjectIcons } from "./ProjectIcons";
 
 /** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
 export default function Scene() {
@@ -15,6 +16,7 @@ export default function Scene() {
       <Anchored id="orbs" factor={0.62} max={340}>
         <Orbs />
       </Anchored>
+      <ProjectIcons />
     </Canvas>
   );
 }

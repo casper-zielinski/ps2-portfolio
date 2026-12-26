@@ -13,6 +13,8 @@ export interface Project {
   slug: string;
   /** Form des Spielstand-Icons in der 3D-Szene */
   shape: "cube" | "coin" | "card" | "phone";
+  /** Farben des 3D-Icons: Fläche hinter dem Logo, Kante, Rand in Pixeln */
+  colors: { face: string; edge: string; padding?: number };
   icon: string;
   shot: string;
   tech: string[];
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     key: "smartKasse",
     slug: "smartkassa",
     shape: "cube",
+    colors: { face: "#000", edge: "#000" },
     icon: "/icons/kassa.png",
     shot: "/shots/kassa.jpg",
     tech: [
@@ -47,6 +50,7 @@ export const projects: Project[] = [
     key: "socialMediaApp",
     slug: "social-media-app",
     shape: "coin",
+    colors: { face: "#4f46e5", edge: "#352fb0" },
     icon: "/icons/social.png",
     shot: "/shots/social.jpg",
     tech: [
@@ -65,6 +69,7 @@ export const projects: Project[] = [
     key: "issueTracker",
     slug: "issue-tracker",
     shape: "card",
+    colors: { face: "#00060d", edge: "#0b8fe6", padding: 40 },
     icon: "/icons/issue.png",
     shot: "/shots/issue.jpg",
     tech: [
@@ -82,6 +87,7 @@ export const projects: Project[] = [
     key: "blink",
     slug: "blink",
     shape: "phone",
+    colors: { face: "#0d0a2c", edge: "#3a3560", padding: 40 },
     icon: "/icons/blink.png",
     shot: "/shots/blink.jpg",
     tech: [
@@ -98,6 +104,7 @@ export const projects: Project[] = [
     key: "restaurant",
     slug: "taverna-luna",
     shape: "coin",
+    colors: { face: "#7c1f2b", edge: "#d9b56c", padding: 58 },
     icon: "/icons/luna.png",
     shot: "/shots/luna.jpg",
     tech: [
