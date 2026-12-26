@@ -2,6 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Anchored } from "./Anchored";
+import { CertificateIcons } from "./CertificateIcons";
 import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
 import { ProjectIcons } from "./ProjectIcons";
@@ -17,6 +18,7 @@ export default function Scene() {
         <Orbs />
       </Anchored>
       <ProjectIcons />
+      <CertificateIcons />
     </Canvas>
   );
 }
