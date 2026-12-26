@@ -1,11 +1,17 @@
 export const ORB_COUNT = 7;
 
-/** Position eines Lichts auf der langsam kippenden Kreisbahn (Radius 1). */
+/** Abstand zwischen zwei Lichtern im Bogenmaß. Zieht sich zusammen und öffnet sich. */
+export const chainGap = (time: number) =>
+  0.05 + 0.42 * (0.5 - 0.5 * Math.cos(time * 0.62));
+
+/**
+ * Position eines Lichts (Radius 1). Alle sieben ziehen als Kette hintereinander
+ * über eine leicht schwankende Kreisbahn. Bei time = 0 liegen sie eng zusammen.
+ */
 export function orbPosition(index: number, time: number) {
-  const spread = 0.86 + 0.14 * Math.sin(time * 0.45);
-  const angle = time * 1.5 + index * ((Math.PI * 2) / ORB_COUNT) * spread;
-  const tiltX = Math.sin(time * 0.5) * 1.05;
-  const tiltY = Math.cos(time * 0.37) * 0.9;
+  const angle = -time * 1.55 + index * chainGap(time);
+  const tiltX = Math.sin(time * 0.41) * 0.55;
+  const tiltY = Math.cos(time * 0.33) * 0.5 - 0.2;
 
   const x = Math.cos(angle);
   const y = Math.sin(angle);

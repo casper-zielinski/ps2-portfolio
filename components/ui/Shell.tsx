@@ -31,7 +31,16 @@ export function Shell({
 
   // Vor dem Fokus-Effekt: Erst sichtbar machen, dann auswählen
   useLayoutEffect(() => {
-    if (phase === "ready") delete document.documentElement.dataset.booting;
+    if (phase !== "ready") return;
+    const { dataset } = document.documentElement;
+    delete dataset.booting;
+    if (useConsole.getState().bootedAt === null) return;
+    dataset.emerging = "1";
+    const timer = setTimeout(() => delete dataset.emerging, 2500);
+    return () => {
+      clearTimeout(timer);
+      delete dataset.emerging;
+    };
   }, [phase]);
 
   return (

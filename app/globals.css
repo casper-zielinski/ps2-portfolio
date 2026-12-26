@@ -104,6 +104,16 @@ html:not([data-booting]) [data-boot] {
   display: none;
 }
 
+/* Direkt nach dem Intro wartet die Schrift, bis die Lichter angekommen sind */
+html[data-emerging] [data-menu] {
+  animation: menu 0.8s 1s ease-out backwards;
+}
+@keyframes menu {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Flache Icons springen nur ein, wenn es kein WebGL gibt */
 .flat-icon {
   display: none;

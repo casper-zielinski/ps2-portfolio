@@ -20,7 +20,7 @@ export default function Scene() {
       <PixelCamera />
       <ambientLight intensity={2} />
       <directionalLight position={[-0.5, 0.8, 1]} intensity={2.3} />
-      <Anchored id="orbs" factor={0.62} max={340}>
+      <Anchored id="orbs" factor={0.7} max={310} emerge>
         <Orbs />
       </Anchored>
       <Anchored id="portrait" factor={0.56} max={340}>
