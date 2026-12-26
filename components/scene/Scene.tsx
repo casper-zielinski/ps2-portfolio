@@ -1,5 +1,6 @@
 "use client";
 
+import "./console";
 import { Canvas } from "@react-three/fiber";
 import { useConsole } from "@/lib/store";
 import { Anchored } from "./Anchored";
