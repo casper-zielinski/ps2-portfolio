@@ -1,42 +1,92 @@
+<div align="center">
+
 # PS2 Portfolio
 
-Portfolio von Casper Zielinski als Konsolen-Menü im Stil der 2000er: Projekte und Zertifikate liegen als 3D-Spielstände auf Memory Cards. Verfügbar auf Deutsch, Englisch und Polnisch.
+**Kein Lebenslauf zum Scrollen, sondern eine Konsole zum Einschalten.**
 
-**Status:** M0 (Setup) fertig. Nächste Schritte stehen im [Plan](./docs/PLAN.md), der Prototyp liegt in [`docs/mockup`](./docs/mockup).
+Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedienbar wie ein Konsolen-Menü der 2000er.
+
+[![CI](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml)
+
+<img src="./docs/media/demo.webp" alt="Startbild mit Türmen, Kamerafahrt ins Hauptmenü, dann die Memory Card mit den Projekten" width="800">
+
+[Interaktives Mockup ausprobieren](https://claude.ai/artifact/4ekuu91s7yHnAm2v2QoaQr)
+
+</div>
+
+## Was drin ist
+
+- **Boot-Sequenz:** Jeder Turm steht für ein Projekt oder Zertifikat. Bei Projekten gilt: je größer der Tech-Stack, desto höher der Turm.
+- **Memory Cards:** Projekte und Zertifikate sind 3D-Spielstände. Wählt man einen aus, fliegt er auf die Detailseite.
+- **Speicherdialog:** Der Lebenslauf wird „auf die Memory Card" gespeichert und landet als PDF in den Downloads.
+- **Systemkonfiguration:** Sprache (DE, EN, PL), Sound, Scanlines und eine Uhr aus zwölf Glasstäben.
+- **Sound:** komplett im Browser erzeugt, ohne eine einzige Audiodatei.
+
+| Memory Card                                                     | Über mich                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------- |
+| ![Zertifikate als 3D-Spielstände](./docs/media/memory-card.jpg) | ![Porträt zwischen Glaswürfeln](./docs/media/about.jpg) |
+
+## Steuerung
+
+|           | Tastatur    | Gamepad            | Maus / Touch     |
+| --------- | ----------- | ------------------ | ---------------- |
+| Bewegen   | Pfeiltasten | Steuerkreuz, Stick | Zeigen           |
+| Auswählen | `Enter`     | Untere Taste       | Klicken / Tippen |
+| Zurück    | `Esc`, `⌫`  | Rechte Taste       | „Zurück" unten   |
+
+Auf Seiten mit langem Text scrollen `▲` und `▼`, `◀` und `▶` wechseln den Eintrag.
 
 ## Starten
 
+Benötigt Node.js 22 oder neuer.
+
 ```bash
+git clone https://github.com/casper-zielinski/ps2-portfolio.git
+cd ps2-portfolio
 npm install
 npm run dev
 ```
 
-Danach http://localhost:3000 öffnen. Benötigt Node.js 22 oder neuer.
-
-## Befehle
+Danach http://localhost:3000 öffnen. Die Boot-Sequenz läuft einmal pro Browser-Tab.
 
 | Befehl              | Zweck                      |
 | ------------------- | -------------------------- |
-| `npm run dev`       | Entwicklungsserver         |
 | `npm run build`     | Produktions-Build          |
-| `npm test`          | Tests                      |
+| `npm test`          | Unit-Tests                 |
 | `npm run typecheck` | Routentypen und TypeScript |
 | `npm run lint`      | ESLint                     |
 | `npm run format`    | Prettier                   |
 
-## Struktur
+## Wie es funktioniert
+
+Next.js, TypeScript, Tailwind CSS, React Three Fiber, next-intl und Zustand.
+
+Texte und Links sind echtes HTML, 3D ist nur die Kulisse. Ein HTML-Element meldet sich als Anker an, und die eine gemeinsame Canvas zeichnet das passende Objekt an dessen Position:
+
+```tsx
+<Anchor id="icon:blink" />              // HTML: hier ist Platz für das Icon
+<SaveIcon id="blink">…</SaveIcon>       // 3D: folgt dem Anker, auch beim Seitenwechsel
+```
+
+Die Auswahl ist einfach der Browser-Fokus. Tastatur, Gamepad und Maus bewegen alle denselben Fokus. Ohne WebGL erscheinen flache Icons, und bei `prefers-reduced-motion` steht die Szene still.
 
 ```
 app/[locale]/       Routen, eine pro Screen
-components/scene/   3D-Szene (React Three Fiber)
+components/scene/   3D-Szene
 components/ui/      HTML-Bausteine
 content/            Daten: Projekte, Zertifikate, Profil
+lib/                Navigation, Sound, Zustand
 messages/           Texte: de, en, pl
-i18n/, proxy.ts     Sprach-Routing
 ```
 
-**Neues Projekt:** Eintrag in `content/projects.ts`, Texte in allen drei `messages/*.json`, Icon und Screenshot in `public/`. `npm test` meldet, was fehlt.
+### Neues Projekt hinzufügen
+
+1. Eintrag in `content/projects.ts`, inklusive Form (`cube`, `coin`, `card`, `phone`) und Farben
+2. Schlüssel und Texte in `messages/de.json`, `en.json` und `pl.json`
+3. Icon und Screenshot in `public/icons` und `public/shots`
+
+`npm test` meldet, falls etwas fehlt. Der neue Turm im Startbild entsteht von selbst.
 
 ## Credits
 
-Inspiriert von [imsaud.me](https://www.imsaud.me/). Dieses Projekt steht in keiner Verbindung zu Sony.
+Inspiriert vom Portfolio auf [imsaud.me](https://www.imsaud.me/). Code, Grafiken und Sounds sind eigenständig. Fan-Projekt ohne Verbindung zu Sony; „PlayStation" und „PS2" sind Marken von Sony Interactive Entertainment.
