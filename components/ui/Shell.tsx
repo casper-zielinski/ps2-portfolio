@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { useConsole } from "@/lib/store";
 import { useNavigation } from "@/lib/useNavigation";
+import { Boot } from "./Boot";
 import { Controls } from "./Controls";
 
 /** Rahmen der Konsole: Hintergrund, Eingabe, Tastenhinweise, Scanlines. */
@@ -16,13 +17,23 @@ export function Shell({
 }) {
   const pathname = usePathname();
   const scanlines = useConsole((s) => s.scanlines);
+  const phase = useConsole((s) => s.phase);
+  const justBooted = useConsole((s) => s.justBooted);
   const memoryCard = /^\/(projects|certificates)/.test(pathname);
   useNavigation();
 
   useEffect(() => {
     useConsole.persist.rehydrate();
-    useConsole.getState().setPhase("ready");
+    // Das Inline-Skript im Layout hat schon entschieden, ob gebootet wird
+    if (document.documentElement.dataset.booted) {
+      useConsole.getState().skipBoot();
+    }
   }, []);
+
+  // Vor dem Fokus-Effekt: Erst sichtbar machen, dann auswählen
+  useLayoutEffect(() => {
+    if (phase === "ready") document.documentElement.dataset.booted = "1";
+  }, [phase]);
 
   return (
     <>
@@ -33,9 +44,16 @@ export function Shell({
       {scene}
       <main className="fixed inset-0 bottom-16">{children}</main>
       <Controls />
+      {phase !== "ready" && <Boot />}
+      {justBooted && (
+        <div
+          aria-hidden
+          className="animate-flash pointer-events-none fixed inset-0 bg-[#bfe4ff] opacity-0"
+        />
+      )}
       <div
         aria-hidden
-        className={`pointer-events-none fixed inset-0 shadow-[inset_0_0_18vmin_#000a] ${scanlines ? "scanlines" : ""}`}
+        className={`pointer-events-none fixed inset-0 z-20 shadow-[inset_0_0_18vmin_#000a] ${scanlines ? "scanlines" : ""}`}
       />
     </>
   );

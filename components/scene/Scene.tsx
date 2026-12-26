@@ -1,7 +1,9 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
+import { useConsole } from "@/lib/store";
 import { Anchored } from "./Anchored";
+import { BootScene } from "./BootScene";
 import { CertificateIcons } from "./CertificateIcons";
 import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
@@ -11,6 +13,7 @@ import { RodClock } from "./RodClock";
 
 /** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
 export default function Scene() {
+  const booting = useConsole((s) => s.phase !== "ready");
   return (
     <Canvas flat linear legacy dpr={[1, 2]}>
       <PixelCamera />
@@ -27,6 +30,7 @@ export default function Scene() {
       </Anchored>
       <ProjectIcons />
       <CertificateIcons />
+      {booting && <BootScene />}
     </Canvas>
   );
 }

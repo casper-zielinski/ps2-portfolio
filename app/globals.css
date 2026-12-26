@@ -12,6 +12,13 @@
   --animate-screen: screen 0.55s ease-out;
   --animate-pulse-slow: pulse-slow 1.8s infinite;
 
+  --animate-flash: flash 1.1s ease-out;
+
+  @keyframes flash {
+    from {
+      opacity: 0.9;
+    }
+  }
   @keyframes screen {
     from {
       opacity: 0;
@@ -88,6 +95,12 @@
   color: #e9e2a0;
   background: linear-gradient(#4b4c50, #202124);
   box-shadow: inset 0 1px #fff4;
+}
+
+/* Bis zum Boot ist nur das Startbild da, danach nur noch die Konsole */
+html[data-booted] [data-boot],
+html:not([data-booted]) :is(main, footer) {
+  visibility: hidden;
 }
 
 /* Flache Icons springen nur ein, wenn es kein WebGL gibt */

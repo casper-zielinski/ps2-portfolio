@@ -18,6 +18,7 @@ export default function MenuPage({ params }: PageProps<"/[locale]">) {
   const t = useTranslations("menu");
   return (
     <div className="animate-screen absolute inset-0 grid grid-rows-[46%_auto] content-start px-5 md:grid-cols-2 md:grid-rows-1 md:content-stretch md:items-center md:px-[5vw]">
+      <h1 className="sr-only">Casper Zielinski, Software Developer</h1>
       <Anchor id="orbs" className="self-stretch" />
       <nav className="flex flex-col items-center">
         {entries.map((key) => (
