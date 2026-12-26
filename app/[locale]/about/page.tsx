@@ -3,9 +3,10 @@ import { use } from "react";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DefinitionList } from "@/components/ui/DefinitionList";
+import { SaveCv } from "@/components/ui/SaveCv";
 import { SplitScreen } from "@/components/ui/SplitScreen";
 import { Tabs } from "@/components/ui/Tabs";
-import { path, skills } from "@/content/profile";
+import { cv, path, skills } from "@/content/profile";
 import type { Locale } from "@/i18n/routing";
 
 type Props = PageProps<"/[locale]/about">;
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default function AboutPage({ params }: Props) {
-  setRequestLocale(use(params).locale as Locale);
+  const locale = use(params).locale as Locale;
+  setRequestLocale(locale);
   const t = useTranslations("about");
   const skillKeys = Object.keys(skills) as (keyof typeof skills)[];
 
@@ -57,6 +59,7 @@ export default function AboutPage({ params }: Props) {
           },
         ]}
       />
+      <SaveCv href={cv[locale]} />
     </SplitScreen>
   );
 }
