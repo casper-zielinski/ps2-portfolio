@@ -11,12 +11,12 @@ export function SaveCv({ href }: { href: string }) {
   const t = useTranslations("cv");
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("saving");
-  const running = useRef(0);
+  const latest = useRef(0);
 
   async function save(event: React.MouseEvent) {
     // Ohne JavaScript bleibt es ein normaler Download-Link
     event.preventDefault();
-    const run = ++running.current;
+    const run = ++latest.current;
     setStatus("saving");
     dialog.current?.showModal();
     try {
@@ -26,16 +26,14 @@ export function SaveCv({ href }: { href: string }) {
       ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const url = URL.createObjectURL(await response.blob());
-      // Dialog wurde inzwischen geschlossen: nichts mehr speichern
-      if (run !== running.current) return URL.revokeObjectURL(url);
       const link = document.createElement("a");
       link.href = url;
       link.download = href.split("/").at(-1)!;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setStatus("saved");
+      if (run === latest.current) setStatus("saved");
     } catch {
-      if (run === running.current) setStatus("failed");
+      if (run === latest.current) setStatus("failed");
     }
   }
 
@@ -53,7 +51,6 @@ export function SaveCv({ href }: { href: string }) {
       <dialog
         ref={dialog}
         aria-labelledby="cv-status"
-        onClose={() => running.current++}
         className="text-ink m-auto w-[min(440px,calc(100vw-32px))] space-y-3 border border-[#7fc4ee] bg-[#07142e]/95 p-6 shadow-[0_0_60px_#1a6fd088] backdrop:bg-black/65"
       >
         <div aria-live="polite" className="space-y-3">

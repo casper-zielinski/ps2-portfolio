@@ -12,7 +12,7 @@ import { RodClock } from "./RodClock";
 /** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
 export default function Scene() {
   return (
-    <Canvas flat linear dpr={[1, 2]}>
+    <Canvas flat linear legacy dpr={[1, 2]}>
       <PixelCamera />
       <ambientLight intensity={2} />
       <directionalLight position={[-0.5, 0.8, 1]} intensity={2.3} />
