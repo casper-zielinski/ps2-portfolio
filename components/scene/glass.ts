@@ -17,6 +17,7 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform vec3 uColor;
   uniform float uAlpha;
+  uniform float uFade;
   varying vec3 vNormal2;
   varying vec3 vView;
   varying vec2 vUv2;
@@ -27,7 +28,7 @@ const fragmentShader = /* glsl */ `
     float shine = max(0.0, dot(vNormal2, normalize(vec3(-0.5, 0.8, 0.6))));
     gl_FragColor = vec4(
       uColor * (0.75 + shine) + rim * 0.35,
-      uAlpha + fresnel * 0.34 + rim * 0.3 + shine * 0.12
+      (uAlpha + fresnel * 0.34 + rim * 0.3 + shine * 0.12) * uFade
     );
   }
 `;
@@ -38,7 +39,11 @@ export const glassMaterial = (color: string, alpha = 0.12) =>
     depthWrite: false,
     side: DoubleSide,
     blending: AdditiveBlending,
-    uniforms: { uColor: { value: new Color(color) }, uAlpha: { value: alpha } },
+    uniforms: {
+      uColor: { value: new Color(color) },
+      uAlpha: { value: alpha },
+      uFade: { value: 1 },
+    },
     vertexShader,
     fragmentShader,
   });

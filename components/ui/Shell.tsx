@@ -18,22 +18,20 @@ export function Shell({
   const pathname = usePathname();
   const scanlines = useConsole((s) => s.scanlines);
   const phase = useConsole((s) => s.phase);
-  const justBooted = useConsole((s) => s.justBooted);
   const memoryCard = /^\/(projects|certificates)/.test(pathname);
   useNavigation();
 
   useEffect(() => {
     useConsole.persist.rehydrate();
-    // Das Inline-Skript im Layout hat schon entschieden, ob gebootet wird.
-    // 404-Seiten rendert Next.js erst im Browser, dort läuft es nicht.
-    const { booted } = document.documentElement.dataset;
-    if (booted || pathname !== "/") useConsole.getState().skipBoot();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- nur beim Laden
+    // Das Inline-Skript im Layout hat schon entschieden, ob das Intro läuft
+    if (!document.documentElement.dataset.booting) {
+      useConsole.getState().skipBoot();
+    }
   }, []);
 
   // Vor dem Fokus-Effekt: Erst sichtbar machen, dann auswählen
   useLayoutEffect(() => {
-    if (phase === "ready") document.documentElement.dataset.booted = "1";
+    if (phase === "ready") delete document.documentElement.dataset.booting;
   }, [phase]);
 
   return (
@@ -44,14 +42,8 @@ export function Shell({
       />
       {scene}
       <main className="fixed inset-0 bottom-16">{children}</main>
-      <Controls />
       {phase !== "ready" && <Boot />}
-      {justBooted && (
-        <div
-          aria-hidden
-          className="animate-flash pointer-events-none fixed inset-0 bg-[#bfe4ff] opacity-0"
-        />
-      )}
+      <Controls />
       <div
         aria-hidden
         className={`pointer-events-none fixed inset-0 z-20 shadow-[inset_0_0_18vmin_#000a] ${scanlines ? "scanlines" : ""}`}

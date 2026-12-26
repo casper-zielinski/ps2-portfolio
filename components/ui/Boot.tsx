@@ -2,29 +2,38 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
-import { sounds, unlockSound } from "@/lib/sound";
-import { BOOT_SECONDS, useConsole } from "@/lib/store";
+import { INTRO } from "@/lib/intro";
+import { useConsole } from "@/lib/store";
 
-const ignored = /^(Tab|Shift|Control|Alt|Meta|F\d+)$/;
+const GIVE_UP_SECONDS = 8;
 
-/** Startbild über der Turm-Szene. Jede Taste startet, eine zweite überspringt. */
+/** Titel über dem Intro. Beendet es nach Plan, per Taste oder wenn 3D fehlt. */
 export function Boot() {
-  const t = useTranslations("controls");
-  const phase = useConsole((s) => s.phase);
+  const t = useTranslations("intro");
+  const introStart = useConsole((s) => s.introStart);
 
   useEffect(() => {
-    const advance = () => {
-      const { phase, startBoot, finishBoot } = useConsole.getState();
-      if (phase === "start") {
-        unlockSound();
-        sounds.boot();
-        startBoot();
-      } else finishBoot();
-    };
+    const { finishBoot } = useConsole.getState();
+    const skip =
+      document.documentElement.dataset.webgl === "off" ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seconds = skip
+      ? 0
+      : introStart === null
+        ? GIVE_UP_SECONDS
+        : INTRO.end - (performance.now() - introStart) / 1000;
+    const timer = setTimeout(finishBoot, Math.max(0, seconds * 1000));
+    return () => clearTimeout(timer);
+  }, [introStart]);
+
+  useEffect(() => {
+    const { finishBoot } = useConsole.getState();
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat || ignored.test(e.key) || e.ctrlKey || e.metaKey) return;
+      if (!["Enter", " ", "Escape"].includes(e.key)) return;
+      // Knöpfe in der Fußzeile reagieren selbst
+      if ((e.target as Element).closest("button")) return;
       e.preventDefault();
-      advance();
+      finishBoot();
     };
     // Gamepads melden sich nur auf Nachfrage
     let held = true;
@@ -32,48 +41,30 @@ export function Boot() {
       const pressed = navigator
         .getGamepads?.()
         .some((pad) => pad?.buttons.some((b) => b.pressed));
-      if (pressed && !held) advance();
+      if (pressed && !held) finishBoot();
       held = Boolean(pressed);
     }, 50);
-
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("click", advance);
     return () => {
       clearInterval(poll);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("click", advance);
     };
   }, []);
-
-  useEffect(() => {
-    if (phase !== "boot") return;
-    const instant =
-      document.documentElement.dataset.webgl === "off" ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(
-      useConsole.getState().finishBoot,
-      instant ? 150 : BOOT_SECONDS * 1000,
-    );
-    return () => clearTimeout(timer);
-  }, [phase]);
 
   return (
     <div
       data-boot
-      className={`fixed inset-0 z-10 flex cursor-pointer flex-col items-center justify-end bg-linear-to-b from-transparent from-45% to-black/80 to-90% px-4 pb-[10vh] text-center transition-opacity duration-500 ${phase === "start" ? "" : "opacity-0"}`}
+      className="pointer-events-none fixed inset-0 grid place-items-center px-4 text-center"
     >
-      <p className="text-[clamp(34px,7vw,68px)] leading-tight [text-shadow:0_0_34px_#4aa8ff,0_2px_6px_#000]">
-        Casper Zielinski
-      </p>
-      <p className="mt-2 mb-9 text-[clamp(16px,2.2vw,20px)] text-[#b9cbe6]">
-        Software Developer, Graz
-      </p>
-      <button
-        type="button"
-        className="animate-pulse-slow min-h-12 px-6 text-xl text-white outline-none"
+      <p
+        style={{
+          animationDelay: `${INTRO.titleIn}s`,
+          animationDuration: `${INTRO.titleOut + 0.7 - INTRO.titleIn}s`,
+        }}
+        className={`font-title text-[clamp(26px,4.6vw,58px)] leading-tight font-bold text-white opacity-0 [text-shadow:0_0_3px_#000,0_0_3px_#000,0_2px_5px_#000,0_0_22px_#000a] [font-stretch:125%] ${introStart === null ? "" : "animate-title"}`}
       >
-        {t("start")}
-      </button>
+        {t("title")}
+      </p>
     </div>
   );
 }

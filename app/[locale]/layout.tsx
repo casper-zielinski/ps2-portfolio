@@ -21,10 +21,9 @@ export async function generateMetadata({
   return { title: t("title"), description: t("description") };
 }
 
-// Läuft vor dem ersten Bild: Unterseiten und bereits gebootete Tabs starten direkt
-const bootScript = `try{if(!/^\\/(${routing.locales.join("|")})?\\/?$/.test(location.pathname)||sessionStorage.getItem("${BOOTED_KEY}"))document.documentElement.dataset.booted="1"}catch{}`;
-const noScriptCss =
-  "[data-boot]{display:none!important}main,footer{visibility:visible!important}.flat-icon{display:block!important}";
+// Läuft vor dem ersten Bild: Nur das Hauptmenü beginnt mit dem Intro, und nur
+// einmal pro Tab. Ohne JavaScript bleibt das Attribut weg und alles ist sichtbar.
+const bootScript = `try{if(/^\\/(${routing.locales.join("|")})?\\/?$/.test(location.pathname)&&!sessionStorage.getItem("${BOOTED_KEY}"))document.documentElement.dataset.booting="1"}catch{}`;
 
 export default async function LocaleLayout({
   children,
@@ -39,7 +38,7 @@ export default async function LocaleLayout({
       <body>
         <InlineScript html={bootScript} />
         <noscript>
-          <style>{noScriptCss}</style>
+          <style>{".flat-icon{display:block!important}"}</style>
         </noscript>
         <NextIntlClientProvider>
           {/* Eine einzige Canvas, die beim Seitenwechsel bestehen bleibt */}

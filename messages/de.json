@@ -10,8 +10,11 @@
     "contact": "Kontakt",
     "settings": "Systemkonfiguration"
   },
+  "intro": {
+    "title": "Caspers Portfolio"
+  },
   "controls": {
-    "start": "Start drücken",
+    "skip": "Überspringen",
     "select": "Auswählen",
     "back": "Zurück",
     "navigate": "Navigieren"

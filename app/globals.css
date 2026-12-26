@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/arimo";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @theme {
   --color-space: #000;
@@ -9,25 +10,25 @@
   --color-select: #41c4f5;
   --color-title: #e2d64f;
   --font-sans: "Arimo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Archivo Variable", Arial, sans-serif;
   --animate-screen: screen 0.55s ease-out;
-  --animate-pulse-slow: pulse-slow 1.8s infinite;
 
-  --animate-flash: flash 1.1s ease-out;
+  --animate-title: title 3s linear both;
 
-  @keyframes flash {
-    from {
-      opacity: 0.9;
+  @keyframes title {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    24%,
+    79% {
+      opacity: 1;
     }
   }
   @keyframes screen {
     from {
       opacity: 0;
       filter: blur(6px);
-    }
-  }
-  @keyframes pulse-slow {
-    50% {
-      opacity: 0.45;
     }
   }
 }
@@ -97,10 +98,10 @@
   box-shadow: inset 0 1px #fff4;
 }
 
-/* Bis zum Boot ist nur das Startbild da, danach nur noch die Konsole */
-html[data-booted] [data-boot],
-html:not([data-booted]) :is(main, footer) {
-  visibility: hidden;
+/* Während des Intros ist die Konsole versteckt, danach das Intro */
+html[data-booting] :is(main, [data-console]),
+html:not([data-booting]) [data-boot] {
+  display: none;
 }
 
 /* Flache Icons springen nur ein, wenn es kein WebGL gibt */

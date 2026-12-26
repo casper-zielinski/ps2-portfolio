@@ -1,21 +1,21 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-/** start: Startbild wartet, boot: Kamerafahrt läuft, ready: Menü bedienbar */
-export type Phase = "start" | "boot" | "ready";
+/** boot: Intro läuft, ready: Menü bedienbar */
+export type Phase = "boot" | "ready";
 
-export const BOOT_SECONDS = 3.2;
-
-/** Merkt sich pro Browser-Tab, dass die Boot-Sequenz schon lief. */
+/** Merkt sich pro Browser-Tab, dass das Intro schon lief. */
 export const BOOTED_KEY = "ps2-booted";
 
 interface ConsoleState {
   phase: Phase;
-  /** true, wenn die Kamerafahrt gerade ins Menü geführt hat */
-  justBooted: boolean;
+  /** performance.now() beim ersten Bild des Intros */
+  introStart: number | null;
+  /** performance.now(), als das Intro ins Menü führte. null ohne Intro */
+  bootedAt: number | null;
   sound: boolean;
   scanlines: boolean;
-  startBoot: () => void;
+  startIntro: () => void;
   finishBoot: () => void;
   skipBoot: () => void;
   toggle: (key: "sound" | "scanlines") => void;
@@ -24,18 +24,19 @@ interface ConsoleState {
 export const useConsole = create<ConsoleState>()(
   persist(
     (set) => ({
-      phase: "start",
-      justBooted: false,
+      phase: "boot",
+      introStart: null,
+      bootedAt: null,
       sound: true,
       scanlines: true,
-      startBoot: () => set({ phase: "boot" }),
+      startIntro: () => set({ introStart: performance.now() }),
       finishBoot: () => {
         try {
           sessionStorage.setItem(BOOTED_KEY, "1");
         } catch {
           // Speicher gesperrt: dann bootet die Seite eben jedes Mal
         }
-        set({ phase: "ready", justBooted: true });
+        set({ phase: "ready", bootedAt: performance.now() });
       },
       skipBoot: () => set({ phase: "ready" }),
       toggle: (key) => set((s) => ({ [key]: !s[key] })),

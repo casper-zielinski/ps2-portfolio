@@ -10,8 +10,11 @@
     "contact": "Kontakt",
     "settings": "Konfiguracja systemu"
   },
+  "intro": {
+    "title": "Portfolio Caspra"
+  },
   "controls": {
-    "start": "Naciśnij start",
+    "skip": "Pomiń",
     "select": "Wybierz",
     "back": "Wstecz",
     "navigate": "Nawigacja"

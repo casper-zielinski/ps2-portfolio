@@ -4,8 +4,8 @@ import "./console";
 import { Canvas } from "@react-three/fiber";
 import { useConsole } from "@/lib/store";
 import { Anchored } from "./Anchored";
-import { BootScene } from "./BootScene";
 import { CertificateIcons } from "./CertificateIcons";
+import { IntroScene } from "./IntroScene";
 import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
 import { Portrait } from "./Portrait";
@@ -31,7 +31,7 @@ export default function Scene() {
       </Anchored>
       <ProjectIcons />
       <CertificateIcons />
-      {booting && <BootScene />}
+      {booting && <IntroScene />}
     </Canvas>
   );
 }

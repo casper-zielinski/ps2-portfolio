@@ -10,8 +10,11 @@
     "contact": "Contact",
     "settings": "System configuration"
   },
+  "intro": {
+    "title": "Casper’s Portfolio"
+  },
   "controls": {
-    "start": "Press start",
+    "skip": "Skip",
     "select": "Select",
     "back": "Back",
     "navigate": "Navigate"
