@@ -13,11 +13,14 @@ interface ConsoleState {
   introStart: number | null;
   /** performance.now(), als das Intro ins Menü führte. null ohne Intro */
   bootedAt: number | null;
+  /** false, solange der Browser den Ton noch blockiert */
+  audioReady: boolean;
   sound: boolean;
   scanlines: boolean;
   startIntro: () => void;
   finishBoot: () => void;
   skipBoot: () => void;
+  setAudioReady: (audioReady: boolean) => void;
   toggle: (key: "sound" | "scanlines") => void;
 }
 
@@ -27,6 +30,7 @@ export const useConsole = create<ConsoleState>()(
       phase: "boot",
       introStart: null,
       bootedAt: null,
+      audioReady: false,
       sound: true,
       scanlines: true,
       startIntro: () => set({ introStart: performance.now() }),
@@ -39,6 +43,7 @@ export const useConsole = create<ConsoleState>()(
         set({ phase: "ready", bootedAt: performance.now() });
       },
       skipBoot: () => set({ phase: "ready" }),
+      setAudioReady: (audioReady) => set({ audioReady }),
       toggle: (key) => set((s) => ({ [key]: !s[key] })),
     }),
     {

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { nextIndex, parentPath, type Direction } from "./navigation";
-import { sounds, unlockSound } from "./sound";
+import { sounds } from "./sound";
 import { useConsole } from "./store";
 
 // Zuletzt gewählter Eintrag je Screen, damit "Zurück" dort wieder landet
@@ -175,8 +175,6 @@ export function useNavigation() {
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("click", onClick);
-    document.addEventListener("pointerdown", unlockSound);
-    document.addEventListener("keydown", unlockSound);
     document.addEventListener("pointerover", onPointerOver);
     window.addEventListener("gamepadconnected", startPolling);
     return () => {
@@ -184,8 +182,6 @@ export function useNavigation() {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("click", onClick);
-      document.removeEventListener("pointerdown", unlockSound);
-      document.removeEventListener("keydown", unlockSound);
       document.removeEventListener("pointerover", onPointerOver);
       window.removeEventListener("gamepadconnected", startPolling);
     };

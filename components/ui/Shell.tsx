@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { useConsole } from "@/lib/store";
+import { useSound } from "@/lib/useSound";
 import { useNavigation } from "@/lib/useNavigation";
 import { Boot } from "./Boot";
 import { Controls } from "./Controls";
@@ -20,6 +21,7 @@ export function Shell({
   const phase = useConsole((s) => s.phase);
   const memoryCard = /^\/(projects|certificates)/.test(pathname);
   useNavigation();
+  useSound();
 
   useEffect(() => {
     useConsole.persist.rehydrate();

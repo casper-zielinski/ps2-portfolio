@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { parentPath } from "@/lib/navigation";
 import { useConsole } from "@/lib/store";
+import { SoundButton } from "./SoundButton";
 
 /** Fußzeile mit Tastenhinweisen. "Zurück" ist ein echter Link für Touch. */
 export function Controls() {
@@ -35,10 +36,11 @@ export function Controls() {
           {t("back")}
         </Link>
       )}
-      <span aria-hidden data-console className={`${hint} ml-auto`}>
+      <span aria-hidden data-console className={`${hint} mx-auto`}>
         <kbd className="keycap">▲ ▼ ◀ ▶</kbd>
         {t("navigate")}
       </span>
+      <SoundButton />
     </footer>
   );
 }
