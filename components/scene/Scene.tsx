@@ -5,6 +5,7 @@ import { Anchored } from "./Anchored";
 import { CertificateIcons } from "./CertificateIcons";
 import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
+import { Portrait } from "./Portrait";
 import { ProjectIcons } from "./ProjectIcons";
 
 /** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
@@ -16,6 +17,9 @@ export default function Scene() {
       <directionalLight position={[-0.5, 0.8, 1]} intensity={2.3} />
       <Anchored id="orbs" factor={0.62} max={340}>
         <Orbs />
+      </Anchored>
+      <Anchored id="portrait" factor={0.56} max={340}>
+        <Portrait />
       </Anchored>
       <ProjectIcons />
       <CertificateIcons />

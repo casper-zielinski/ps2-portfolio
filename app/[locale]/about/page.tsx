@@ -1,44 +1,62 @@
+import type { Metadata } from "next";
 import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Screen } from "@/components/ui/Screen";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DefinitionList } from "@/components/ui/DefinitionList";
+import { SplitScreen } from "@/components/ui/SplitScreen";
+import { Tabs } from "@/components/ui/Tabs";
 import { path, skills } from "@/content/profile";
+import type { Locale } from "@/i18n/routing";
 
-export default function AboutPage({ params }: PageProps<"/[locale]/about">) {
+type Props = PageProps<"/[locale]/about">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  return {
+    title: (await getTranslations({ locale, namespace: "menu" }))("about"),
+  };
+}
+
+export default function AboutPage({ params }: Props) {
   setRequestLocale(use(params).locale as Locale);
-  const t = useTranslations();
+  const t = useTranslations("about");
   const skillKeys = Object.keys(skills) as (keyof typeof skills)[];
+
   return (
-    <Screen title={t("menu.about")}>
-      <Image
-        src="/portrait.jpg"
-        alt="Casper Zielinski"
-        width={160}
-        height={241}
+    <SplitScreen stage="portrait" title="Casper Zielinski" scroll>
+      <Tabs
+        tabs={[
+          {
+            id: "profile",
+            label: t("tabs.profile"),
+            content: <p>{t("intro")}</p>,
+          },
+          {
+            id: "skills",
+            label: t("tabs.skills"),
+            content: (
+              <DefinitionList
+                rows={skillKeys.map((key) => ({
+                  term: t(`skills.${key}`),
+                  value: skills[key],
+                }))}
+              />
+            ),
+          },
+          {
+            id: "path",
+            label: t("tabs.path"),
+            content: (
+              <DefinitionList
+                rows={path.map((p) => ({
+                  term: `${p.from} – ${"to" in p ? p.to : t("path.today")}`,
+                  value: t(`path.${p.key}`),
+                }))}
+              />
+            ),
+          },
+        ]}
       />
-      <p>{t("about.intro")}</p>
-      <h2 className="text-xl">{t("about.tabs.skills")}</h2>
-      <dl>
-        {skillKeys.map((key) => (
-          <div key={key}>
-            <dt className="text-dim">{t(`about.skills.${key}`)}</dt>
-            <dd>{skills[key]}</dd>
-          </div>
-        ))}
-      </dl>
-      <h2 className="text-xl">{t("about.tabs.path")}</h2>
-      <dl>
-        {path.map((p) => (
-          <div key={p.key}>
-            <dt className="text-dim">
-              {p.from} – {"to" in p ? p.to : t("about.path.today")}
-            </dt>
-            <dd>{t(`about.path.${p.key}`)}</dd>
-          </div>
-        ))}
-      </dl>
-    </Screen>
+    </SplitScreen>
   );
 }
