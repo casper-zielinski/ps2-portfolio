@@ -1,37 +1,26 @@
+import type { Metadata } from "next";
 import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
-import { ExternalLink } from "@/components/ui/ExternalLink";
-import { Screen } from "@/components/ui/Screen";
-import { credit } from "@/content/profile";
-import { Link } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Settings } from "@/components/ui/Settings";
+import { SplitScreen } from "@/components/ui/SplitScreen";
+import type { Locale } from "@/i18n/routing";
 
-const names = { de: "Deutsch", en: "English", pl: "Polski" };
+type Props = PageProps<"/[locale]/settings">;
 
-export default function SettingsPage({
-  params,
-}: PageProps<"/[locale]/settings">) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  return {
+    title: (await getTranslations({ locale, namespace: "menu" }))("settings"),
+  };
+}
+
+export default function SettingsPage({ params }: Props) {
   setRequestLocale(use(params).locale as Locale);
-  const t = useTranslations();
+  const t = useTranslations("menu");
   return (
-    <Screen title={t("menu.settings")}>
-      <h2 className="text-dim">{t("settings.language")}</h2>
-      <ul className="flex gap-6 text-xl">
-        {routing.locales.map((locale) => (
-          <li key={locale}>
-            <Link href="/settings" locale={locale}>
-              {names[locale]}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p>
-        {t("settings.inspiredBy")}{" "}
-        <ExternalLink nav="link" href={credit.href}>
-          {credit.label}
-        </ExternalLink>
-      </p>
-    </Screen>
+    <SplitScreen stage="clock" title={t("settings")}>
+      <Settings />
+    </SplitScreen>
   );
 }

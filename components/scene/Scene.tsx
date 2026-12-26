@@ -7,6 +7,7 @@ import { Orbs } from "./Orbs";
 import { PixelCamera } from "./PixelCamera";
 import { Portrait } from "./Portrait";
 import { ProjectIcons } from "./ProjectIcons";
+import { RodClock } from "./RodClock";
 
 /** Die einzige Canvas der Seite. Was sichtbar ist, bestimmen die HTML-Anker. */
 export default function Scene() {
@@ -20,6 +21,9 @@ export default function Scene() {
       </Anchored>
       <Anchored id="portrait" factor={0.56} max={340}>
         <Portrait />
+      </Anchored>
+      <Anchored id="clock" factor={0.44} max={300}>
+        <RodClock />
       </Anchored>
       <ProjectIcons />
       <CertificateIcons />
