@@ -111,6 +111,8 @@ export function useNavigation() {
       } else if (e.key === "Escape" || e.key === "Backspace") {
         e.preventDefault();
         back();
+      } else if (e.key.toLowerCase() === "r" && pathname === "/") {
+        useConsole.getState().replayIntro();
       } else if (e.key === "Enter" && !active()) {
         if (document.activeElement === document.body) confirm();
       }

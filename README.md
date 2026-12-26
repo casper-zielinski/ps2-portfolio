@@ -34,6 +34,7 @@ Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedie
 | Auswählen | `Enter`     | Untere Taste       | Klicken / Tippen |
 | Zurück    | `Esc`, `⌫`  | Rechte Taste       | „Zurück" unten   |
 | Ton       | `M`         | –                  | „Sound" unten    |
+| Intro     | `R` im Menü | –                  | „Intro nochmal"  |
 
 `Enter` oder `Esc` überspringt das Intro. Auf Seiten mit langem Text scrollen `▲` und `▼`, `◀` und `▶` wechseln den Eintrag.
 
@@ -48,7 +49,7 @@ npm install
 npm run dev
 ```
 
-Danach http://localhost:3000 öffnen. Das Intro läuft einmal pro Browser-Tab.
+Danach http://localhost:3000 öffnen. Das Intro läuft einmal pro Browser-Tab von selbst, im Hauptmenü lässt es sich wiederholen. Nach einem `git pull` immer auch `npm install` ausführen.
 
 | Befehl              | Zweck                      |
 | ------------------- | -------------------------- |

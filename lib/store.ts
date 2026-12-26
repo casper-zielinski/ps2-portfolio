@@ -20,6 +20,7 @@ interface ConsoleState {
   startIntro: () => void;
   finishBoot: () => void;
   skipBoot: () => void;
+  replayIntro: () => void;
   setAudioReady: (audioReady: boolean) => void;
   toggle: (key: "sound" | "scanlines") => void;
 }
@@ -43,6 +44,10 @@ export const useConsole = create<ConsoleState>()(
         set({ phase: "ready", bootedAt: performance.now() });
       },
       skipBoot: () => set({ phase: "ready" }),
+      replayIntro: () => {
+        document.documentElement.dataset.booting = "1";
+        set({ phase: "boot", introStart: null, bootedAt: null });
+      },
       setAudioReady: (audioReady) => set({ audioReady }),
       toggle: (key) => set((s) => ({ [key]: !s[key] })),
     }),

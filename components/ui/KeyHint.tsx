@@ -2,6 +2,10 @@ const symbols = {
   confirm: { color: "#7f93ff", path: "M18.5 5.5V11H8M11 7.5 7.5 11l3.5 3.5" },
   back: { color: "#ff8f9d", path: "M15.5 5.5 10.5 10.5l5 5" },
   skip: { color: "#24d08a", path: "M8 5.5l5 5-5 5M14 5.5l5 5-5 5" },
+  replay: {
+    color: "#24d08a",
+    path: "M17.8 8A5.4 4.9 0 1 0 18.4 11.5M18.3 4.5V8.2H14.3",
+  },
   move: {
     color: "#d9c95a",
     path: "M10 6.5 13 3.5l3 3M10 14.5l3 3 3-3M7 8l-2.5 2.5L7 13M19 8l2.5 2.5L19 13",

@@ -68,15 +68,18 @@ function syncIntro() {
   const elapsed =
     introStart === null ? 0 : (performance.now() - introStart) / 1000;
 
+  const skipped = phase === "ready" && elapsed < INTRO.end - 0.3;
+  const replayed = phase === "boot" && introStart === null;
+  if (intro && (skipped || replayed)) {
+    // Alte Musik samt Nachklang ausblenden
+    intro.gain.setTargetAtTime(0, context.currentTime, 0.12);
+    intro = undefined;
+  }
   if (phase === "boot" && introStart !== null && !intro) {
     intro = new GainNode(context, { gain: 0.8 });
     intro.connect(master);
     for (const tone of introTones) schedule(tone, intro, elapsed);
     for (const wind of introWind) blow(wind, intro, elapsed);
-  } else if (phase === "ready" && intro && elapsed < INTRO.end - 0.3) {
-    // Übersprungen: ausblenden statt weiterspielen
-    intro.gain.setTargetAtTime(0, context.currentTime, 0.12);
-    intro = undefined;
   }
 }
 

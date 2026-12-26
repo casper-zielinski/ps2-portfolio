@@ -15,6 +15,7 @@
   },
   "controls": {
     "skip": "Skip",
+    "replay": "Replay intro",
     "select": "Select",
     "back": "Back",
     "navigate": "Navigate"

@@ -16,6 +16,7 @@ export function Controls() {
   const t = useTranslations("controls");
   const parent = parentPath(usePathname());
   const skip = useConsole((s) => s.finishBoot);
+  const replay = useConsole((s) => s.replayIntro);
   return (
     <footer className="font-wide fixed inset-x-0 bottom-0 flex h-16 items-center gap-[4vw] bg-linear-to-b from-transparent to-black/70 px-[5vw] text-[clamp(14px,1.5vw,17px)] text-[#dcdee3]">
       <button type="button" data-boot onClick={skip} className={action}>
@@ -32,6 +33,17 @@ export function Controls() {
       <span aria-hidden data-console className={hint}>
         <KeyHint symbol="move">{t("navigate")}</KeyHint>
       </span>
+      {!parent && (
+        <button
+          type="button"
+          data-console
+          aria-keyshortcuts="R"
+          onClick={replay}
+          className={`${action} whitespace-nowrap motion-reduce:hidden`}
+        >
+          <KeyHint symbol="replay">{t("replay")}</KeyHint>
+        </button>
+      )}
       <SoundButton className={`${action} ml-auto whitespace-nowrap`} />
     </footer>
   );
