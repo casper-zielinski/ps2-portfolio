@@ -154,5 +154,10 @@
     "savedHint": "The CV is in your downloads.",
     "failed": "Not saved",
     "failedHint": "The download was cancelled or is not possible in this view."
+  },
+  "notFound": {
+    "title": "No data",
+    "hint": "This save file does not exist.",
+    "menu": "Main menu"
   }
 }

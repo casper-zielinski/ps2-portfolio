@@ -154,5 +154,10 @@
     "savedHint": "CV znajduje się w pobranych plikach.",
     "failed": "Nie zapisano",
     "failedHint": "Pobieranie przerwano lub nie jest możliwe w tym widoku."
+  },
+  "notFound": {
+    "title": "Brak danych",
+    "hint": "Ten zapis gry nie istnieje.",
+    "menu": "Menu główne"
   }
 }

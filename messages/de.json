@@ -154,5 +154,10 @@
     "savedHint": "Der Lebenslauf liegt in deinen Downloads.",
     "failed": "Nicht gespeichert",
     "failedHint": "Der Download wurde abgebrochen oder ist in dieser Ansicht nicht möglich."
+  },
+  "notFound": {
+    "title": "Keine Daten",
+    "hint": "Dieser Spielstand existiert nicht.",
+    "menu": "Zum Hauptmenü"
   }
 }
