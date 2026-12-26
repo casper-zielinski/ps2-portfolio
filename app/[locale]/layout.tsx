@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SceneRoot } from "@/components/scene/SceneRoot";
+import { InlineScript } from "@/components/ui/InlineScript";
 import { Shell } from "@/components/ui/Shell";
 import { routing } from "@/i18n/routing";
 import { BOOTED_KEY } from "@/lib/store";
@@ -36,7 +37,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <InlineScript html={bootScript} />
         <noscript>
           <style>{noScriptCss}</style>
         </noscript>
