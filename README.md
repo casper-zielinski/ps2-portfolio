@@ -8,7 +8,7 @@ Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedie
 
 [![CI](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/casper-zielinski/ps2-portfolio/actions/workflows/ci.yml)
 
-<img src="./docs/media/demo.webp" alt="Startbild mit Türmen, Kamerafahrt ins Hauptmenü, dann die Memory Card mit den Projekten" width="800">
+<img src="./docs/media/demo.webp" alt="Intro mit Kameraflug über ein Blockfeld, sieben Lichter öffnen sich zum Hauptmenü, dann die Memory Card mit den Projekten" width="800">
 
 [Interaktives Mockup ausprobieren](https://claude.ai/artifact/4ekuu91s7yHnAm2v2QoaQr)
 
@@ -16,11 +16,11 @@ Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedie
 
 ## Was drin ist
 
-- **Boot-Sequenz:** Jeder Turm steht für ein Projekt oder Zertifikat. Bei Projekten gilt: je größer der Tech-Stack, desto höher der Turm.
+- **Intro:** Die Kamera schwebt über einem Blockfeld und stürzt durch die Mitte ins Schwarze. Die sieben Lichter, die dabei mitfliegen, werden zu den Lichtern im Menü.
 - **Memory Cards:** Projekte und Zertifikate sind 3D-Spielstände. Wählt man einen aus, fliegt er auf die Detailseite.
 - **Speicherdialog:** Der Lebenslauf wird „auf die Memory Card" gespeichert und landet als PDF in den Downloads.
 - **Systemkonfiguration:** Sprache (DE, EN, PL), Sound, Scanlines und eine Uhr aus zwölf Glasstäben.
-- **Sound:** komplett im Browser erzeugt, ohne eine einzige Audiodatei.
+- **Sound:** komplett im Browser erzeugt, ohne eine einzige Audiodatei. Browser geben ihn oft erst nach der ersten Eingabe frei, er steigt dann an der richtigen Stelle ein.
 
 | Memory Card                                                     | Über mich                                               |
 | --------------------------------------------------------------- | ------------------------------------------------------- |
@@ -33,8 +33,9 @@ Das Portfolio von [Casper Zielinski](https://github.com/casper-zielinski), bedie
 | Bewegen   | Pfeiltasten | Steuerkreuz, Stick | Zeigen           |
 | Auswählen | `Enter`     | Untere Taste       | Klicken / Tippen |
 | Zurück    | `Esc`, `⌫`  | Rechte Taste       | „Zurück" unten   |
+| Ton       | `M`         | –                  | „Sound" unten    |
 
-Auf Seiten mit langem Text scrollen `▲` und `▼`, `◀` und `▶` wechseln den Eintrag.
+`Enter` oder `Esc` überspringt das Intro. Auf Seiten mit langem Text scrollen `▲` und `▼`, `◀` und `▶` wechseln den Eintrag.
 
 ## Starten
 
@@ -47,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Danach http://localhost:3000 öffnen. Die Boot-Sequenz läuft einmal pro Browser-Tab.
+Danach http://localhost:3000 öffnen. Das Intro läuft einmal pro Browser-Tab.
 
 | Befehl              | Zweck                      |
 | ------------------- | -------------------------- |
@@ -85,7 +86,7 @@ messages/           Texte: de, en, pl
 2. Schlüssel und Texte in `messages/de.json`, `en.json` und `pl.json`
 3. Icon und Screenshot in `public/icons` und `public/shots`
 
-`npm test` meldet, falls etwas fehlt. Der neue Turm im Startbild entsteht von selbst.
+`npm test` meldet, falls etwas fehlt.
 
 ## Credits
 

@@ -55,8 +55,9 @@ Fertig, wenn Projekte und Zertifikate auf 390 px und 1440 px wie im Prototyp aus
 
 ### M4: Boot-Sequenz und Sound (erledigt)
 
-- [x] Startbild mit Türmen, Kamerafahrt, überspringbar, einmal pro Browser-Tab
-- [x] Menü-Sounds und leise Hintergrundfläche
+- [x] Intro mit Kameraflug über ein Blockfeld, startet von selbst, überspringbar, einmal pro Browser-Tab
+- [x] Nahtloser Übergang: Die Lichter aus dem Intro werden zur Lichterkette im Menü
+- [x] Musik zum Intro, Menü-Sounds und leise Hintergrundfläche, Ton standardmäßig an
 
 ### M5: Launch
 
