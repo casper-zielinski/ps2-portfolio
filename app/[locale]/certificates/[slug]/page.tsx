@@ -49,7 +49,7 @@ export default async function CertificatePage({ params }: Props) {
           <ExternalLink
             nav="badge"
             href={link}
-            className="inline-flex min-h-11 items-center text-xl font-semibold"
+            className="inline-flex min-h-11 items-center font-wide text-[18px]"
           >
             {t("badge")}
           </ExternalLink>

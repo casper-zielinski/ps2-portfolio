@@ -24,7 +24,7 @@ export function Tabs({ tabs }: { tabs: Tab[] }) {
             aria-controls={`panel-${id}`}
             data-nav={id}
             onClick={() => setActive(id)}
-            className={`entry min-h-11 text-xl font-semibold ${id === active ? "text-ink shadow-[inset_0_-2px_var(--color-title)]" : ""}`}
+            className={`entry min-h-11 font-wide text-[18px] ${id === active ? "text-ink shadow-[inset_0_-2px_var(--color-title)]" : ""}`}
           >
             {label}
           </button>

@@ -10,7 +10,7 @@ import { ExternalLink } from "./ExternalLink";
 
 const names = { de: "Deutsch", en: "English", pl: "Polski" };
 const row =
-  "entry group flex min-h-13 w-full items-center justify-between gap-5 text-left text-[clamp(18px,2.4vw,22px)]";
+  "entry group flex min-h-13 w-full items-center justify-between gap-5 text-left font-wide text-[clamp(16px,2vw,19px)]";
 
 const Value = ({ children }: { children: React.ReactNode }) => (
   <span className="text-ink group-focus:text-select">{children}</span>

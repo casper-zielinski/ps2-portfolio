@@ -29,14 +29,14 @@ export function MemoryCard({
 
   return (
     <section className="animate-screen absolute inset-0 overflow-y-auto">
-      <header className="flex justify-between gap-5 px-[5vw] pt-5 text-[clamp(18px,2.6vw,26px)] leading-tight">
-        <h1 className="text-ink text-[length:inherit] font-medium">
+      <header className="flex justify-between gap-5 font-wide px-[5vw] pt-5 text-[clamp(16px,2.2vw,23px)] leading-tight">
+        <h1 className="text-ink text-[length:inherit]">
           {t("title")} {slot}, {title}
           <small className="text-soft block text-[15px]">
             {files.length} {t("saves")}
           </small>
         </h1>
-        <p aria-hidden className="text-title text-right font-semibold">
+        <p aria-hidden className="text-title text-right font-medium">
           {selected}
         </p>
       </header>

@@ -30,9 +30,9 @@ export default function MenuPage({ params }: PageProps<"/[locale]">) {
             key={key}
             href={`/${key}`}
             data-nav={key}
-            className="entry px-4 py-0.5 text-[clamp(25px,3.6vw,34px)]"
+            className="entry flex min-h-[clamp(38px,3.6vw,44px)] items-center px-9 text-[clamp(20px,2.7vw,32px)] leading-none text-[#74767c] max-md:min-h-11"
           >
-            {t(key)}
+            <span className="menu-type">{t(key)}</span>
           </Link>
         ))}
       </nav>

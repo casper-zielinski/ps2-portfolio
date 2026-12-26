@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 import { toggleSound } from "@/lib/sound";
 import { useConsole } from "@/lib/store";
+import { KeyHint } from "./KeyHint";
 
 /** Schaltet den Ton an und aus. Zeigt, ob gerade wirklich etwas zu hören ist. */
-export function SoundButton() {
+export function SoundButton({ className }: { className?: string }) {
   const t = useTranslations("settings");
   const audible = useConsole((s) => s.sound && s.audioReady);
   return (
@@ -15,9 +16,11 @@ export function SoundButton() {
       aria-pressed={audible}
       aria-keyshortcuts="M"
       onClick={toggleSound}
-      className="hover:text-select focus-visible:text-select ml-auto min-h-11 whitespace-nowrap outline-none"
+      className={className}
     >
-      {t("sound")}: {t(audible ? "on" : "off")}
+      <KeyHint symbol={audible ? "sound" : "muted"}>
+        {t("sound")}: {t(audible ? "on" : "off")}
+      </KeyHint>
     </button>
   );
 }

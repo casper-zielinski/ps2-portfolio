@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const row =
-  "group flex min-h-13 flex-wrap items-center justify-between gap-x-5 text-[clamp(18px,2.4vw,22px)]";
+  "group flex min-h-13 flex-wrap items-center justify-between gap-x-5 font-wide text-[clamp(16px,2vw,19px)]";
 
 export default function ContactPage({ params }: Props) {
   setRequestLocale(use(params).locale as Locale);

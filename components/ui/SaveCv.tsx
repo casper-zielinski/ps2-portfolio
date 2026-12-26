@@ -44,7 +44,7 @@ export function SaveCv({ href }: { href: string }) {
         download
         data-nav="cv"
         onClick={save}
-        className="entry inline-flex min-h-11 items-center text-xl font-semibold"
+        className="entry inline-flex min-h-11 items-center font-wide text-[18px]"
       >
         {t("save")}
       </a>

@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
                 key={nav}
                 nav={nav}
                 href={href}
-                className="flex min-h-11 items-center text-xl font-semibold"
+                className="flex min-h-11 items-center font-wide text-[18px]"
               >
                 {label}
               </ExternalLink>
