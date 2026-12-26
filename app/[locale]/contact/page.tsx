@@ -1,34 +1,54 @@
+import type { Metadata } from "next";
 import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { Screen } from "@/components/ui/Screen";
+import { SplitScreen } from "@/components/ui/SplitScreen";
 import { contacts } from "@/content/profile";
+import type { Locale } from "@/i18n/routing";
 
-export default function ContactPage({
-  params,
-}: PageProps<"/[locale]/contact">) {
+type Props = PageProps<"/[locale]/contact">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  return {
+    title: (await getTranslations({ locale, namespace: "menu" }))("contact"),
+  };
+}
+
+const row =
+  "group flex min-h-13 flex-wrap items-center justify-between gap-x-5 text-[clamp(18px,2.4vw,22px)]";
+
+export default function ContactPage({ params }: Props) {
   setRequestLocale(use(params).locale as Locale);
   const t = useTranslations("menu");
   return (
-    <Screen title={t("contact")}>
-      <dl className="space-y-3 text-xl">
-        {contacts.map((c) => (
-          <div key={c.label}>
-            <dt className="text-dim">{c.label}</dt>
-            <dd className="break-words">
-              {c.href.startsWith("mailto:") ? (
-                <a href={c.href}>{c.value}</a>
+    <SplitScreen stage="orbs" title={t("contact")}>
+      <ul>
+        {contacts.map(({ label, value, href }) => {
+          const content = (
+            <>
+              {label}
+              <span className="text-ink group-focus:text-select min-w-0 text-[0.85em] break-all">
+                {value}
+              </span>
+            </>
+          );
+          return (
+            <li key={label}>
+              {href.startsWith("mailto:") ? (
+                <a href={href} data-nav={label} className={`entry ${row}`}>
+                  {content}
+                </a>
               ) : (
-                <ExternalLink nav="link" href={c.href}>
-                  {c.value}
+                <ExternalLink href={href} nav={label} className={row}>
+                  {content}
                 </ExternalLink>
               )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Screen>
+            </li>
+          );
+        })}
+      </ul>
+    </SplitScreen>
   );
 }
